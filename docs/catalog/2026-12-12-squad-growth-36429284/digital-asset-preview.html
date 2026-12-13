@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEC Insider Research & LMS Template Kit / SEC 内部人交易研究与课程模板套件</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--brand:#315efb;--green:#087a55;--line:#dde3ef;--bg:#f5f7fb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.top h1{margin:0 0 8px;font-size:24px}.top p{margin:0;color:var(--muted)}
+.lang{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:white}
+.grid{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(420px,1.28fr);gap:18px;margin-top:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(23,32,51,.05)}
+h2{font-size:17px;margin:0 0 14px}label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid #ccd4e5;border-radius:8px;padding:10px;font-size:14px;background:#fff}textarea{min-height:78px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi{border:1px solid var(--line);border-radius:10px;padding:12px}.kpi span{display:block;color:var(--muted);font-size:12px}.kpi strong{display:block;margin-top:5px;font-size:19px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}th,td{border-bottom:1px solid var(--line);padding:9px;text-align:right}th:first-child,td:first-child{text-align:left}
+button{border:0;border-radius:9px;padding:11px 14px;font-weight:800;cursor:pointer}.primary{background:var(--brand);color:white}.secondary{background:#eef2ff;color:#2740a4}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}.source{margin-top:16px;padding:12px;background:#f8fafc;border-left:3px solid var(--brand);font-size:12px}.source a{color:#2740a4;overflow-wrap:anywhere}.pricing{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.price{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.top{display:block}.lang{display:inline-block;margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>SEC Insider Research Workbench / SEC 内部人交易研究工作台</h1>
+      <p>面向量化研究、课程实训和双语数字资产创作者的可交互模板。</p>
+    </div>
+    <div class="lang">中文 / English / USD $ / CNY ¥</div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Research Parameters / 研究参数</h2>
+      <div class="row">
+        <div><label for="holding">Holding period / 持有天数</label><input id="holding" type="number" min="1" max="365" value="30"></div>
+        <div><label for="delay">Filing delay / 申报延迟（天）</label><input id="delay" type="number" min="0" max="365" value="2"></div>
+        <div><label for="trade">Position size / 仓位规模（$）</label><input id="trade" type="number" min="100" value="10000"></div>
+        <div><label for="win">Win rate / 胜率（%）</label><input id="win" type="number" min="0" max="100" value="55"></div>
+        <div><label for="gain">Average gain / 平均盈利（%）</label><input id="gain" type="number" min="-100" value="6"></div>
+        <div><label for="loss">Average loss / 平均亏损（%）</label><input id="loss" type="number" min="0" value="4"></div>
+      </div>
+      <label for="cost">Round-trip cost / 往返成本（%）</label>
+      <input id="cost" type="number" min="0" step=".01" value=".20">
+
+      <h2 style="margin-top:18px">LMS Module Builder / 课程模块设置</h2>
+      <label for="audience">Learner audience / 学员定位</label>
+      <select id="audience"><option>Quantitative finance beginner / 量化金融初学者</option><option>Online course creator / 线上课程创作者</option><option>Spreadsheet & data analyst / 表格与数据分析师</option></select>
+      <label for="lesson">Lesson title / 课程标题</label>
+      <input id="lesson" value="SEC Form 4 Insider Trading Research">
+      <label for="objective">Learning objective / 学习目标</label>
+      <textarea id="objective">检验 SEC EDGAR 内部人申报数据能否形成可执行研究假设，并建立回测指标与课程作业。</textarea>
+
+      <div class="actions">
+        <button class="primary" id="download">Download Starter Template / 下载模板</button>
+        <button class="secondary" id="reset">Reset / 重置</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Computed Research View / 计算研究视图</h2>
+      <div class="kpis">
+        <div class="kpi"><span>Expected return / 预期收益</span><strong id="expect">-</strong></div>
+        <div class="kpi"><span>Net P&amp;L / 净盈亏</span><strong id="pnl">-</strong></div>
+        <div class="kpi"><span>Execution window / 执行窗口</span><strong id="window">-</strong></div>
+        <div class="kpi"><span>Cost-adjusted P&amp;L / 扣费后盈亏</span><strong id="net">-</strong></div>
+      </div>
+      <table>
+        <thead><tr><th>Scenario / 情景</th><th>Probability / 概率</th><th>Gross P&amp;L / 毛盈亏</th><th>Net P&amp;L / 净盈亏</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p class="note" id="interpretation"></p>
+
+      <div class="source">
+        <strong>Verified demand source / 已核实需求来源：</strong>
+        <a href="https://quant.stackexchange.com/questions/86970/profitable-trading-with-sec-edgar-insider-data" target="_blank" rel="noopener">https://quant.stackexchange.com/questions/86970/profitable-trading-with-sec-edgar-insider-data</a>
+        <br>Title: Profitable trading with sec edgar insider data · Score: 62/100 · profitScore: 68/100
+        <br>需求摘要：是否可利用 SEC EDGAR 内部人申报数据交易；引用文章讨论了 Form 4 内部人买入申报。
+      </div>
+
+      <h2 style="margin-top:18px">零成本执行清单</h2>
+      <p class="note">1. 下载 CSV 或 Markdown 初始模板。<br>2. 在免费 Notion / Gumroad / 爱发电页面预览本 HTML。<br>3. 复制域名、渠道文案并发布到公开帖子与课程社区。<br>4. 不需要付费服务器、付费 API、付费广告或付费域名。</p>
+
+      <h2>董事长协助步骤（≤15 分钟）</h2>
+      <p class="note">在浏览器复制模板预览页；创建免费 Gumroad / 爱发电商品页；粘贴双语文案并上传下载模板；人工发布到最多一个匹配社区及一条社媒内容。</p>
+
+      <div class="pricing">
+        <div class="price">Starter / 起始模板：$9 / ¥49</div>
+        <div class="price">Research Bundle / 研究套装：$19 / ¥99</div>
+        <div class="price">Bilingual LMS Kit / 双语课程套件：$39 / ¥199</div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+  var fields=['holding','delay','trade','win','gain','loss','cost'];
+  var $=function(id){return document.getElementById(id)};
+  function num(id){var n=parseFloat($(id).value);return isFinite(n)?n:0}
+  function money(n){var sign=n<0?'-$':'$';return sign+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function pct(n){return (n>=0?'+':'')+n.toFixed(2)+'%'}
+  function calculate(){
+    var holding=num('holding'),delay=num('delay'),trade=num('trade'),win=num('win')/100,gain=num('gain')/100,loss=num('loss')/100,cost=num('cost')/100;
+    var ex=win*gain-(1-win)*loss-cost;
+    var pnl=trade*ex;
+    var grossWin=trade*gain,grossLoss=-trade*loss;
+    var netWin=grossWin-trade*cost,netLoss=grossLoss-trade*cost;
+    $('expect').textContent=pct(ex*100);
+    $('pnl').textContent=money(pnl);
+    $('window').textContent=Math.max(1,holding)+'d / 延迟'+Math.max(0,delay)+'d';
+    $('net').textContent=money(trade*(ex));
+    var rows=[
+      ['Win / 盈利',(win*100).toFixed(1)+'%',money(grossWin),money(netWin)],
+      ['Loss / 亏损',((1-win)*100).toFixed(1)+'%',money(grossLoss),money(netLoss)]
+    ];
+    $('tbody').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('');
+    var verdict=ex>=0?'The assumed edge is positive after round-trip costs / 假设在扣除往返成本后为正边际。':'The assumed edge is negative after round-trip costs / 假设在扣除往返成本后为负边际。';
+    $('interpretation').textContent=verdict+' The result is a research scaffold, not a prediction or investment guarantee. / 该结果用于研究框架展示，不构成预测或投资保证。';
+  }
+  function download(){
+    calculate();
+    var holding=num('holding'),delay=num('delay'),trade=num('trade'),win=num('win'),gain=num('gain'),loss=num('loss'),cost=num('cost');
+    var lesson=$('lesson').value.replace(/[\r\n]+/g,' ');
+    var objective=$('objective').value.replace(/[\r\n]+/g,' ');
+    var content='# SEC Insider Research & LMS Starter / SEC 内部人研究与课程初始模板\n\n';
+    content+='## LMS / 课程设置\n';
+    content+='- Audience / 学员定位: '+$('audience').value+'\n';
+    content+='- Lesson / 课程标题: '+lesson+'\n';
+    content+='- Objective / 学习目标: '+objective+'\n\n';
+    content+='## Research assumptions / 研究假设\n';
+    content+='| Holding days | Filing delay | Position size | Win rate | Avg gain | Avg loss | Round-trip cost |\n';
+    content+='|---:|---:|---:|---:|---:|---:|---:|\n';
+    content+='| '+holding+' | '+delay+' | $'+trade+' | '+win+'% | '+gain+'% | '+loss+'% | '+cost+'% |\n\n';
+    content+='## Research prompts / 研究任务\n';
+    content+='1. Define a reproducible SEC EDGAR Form 4 / insider-buy data filter. / 定义可复现的 Form 4 内部人买入数据筛选规则。\n';
+    content+='2. Record filing date and transaction date separately. / 分别记录申报日期与交易日期。\n';
+    content+='3. Test filing delay and holding-period combinations. / 测试申报延迟与持有周期组合。\n';
+    content+='4. Compare gross and cost-adjusted outcomes. / 对比毛收益与扣费后收益。\n';
+    content+='5. Document data exclusions, survivorship, and look-ahead risks. / 记录数据剔除、幸存者偏差与前视偏差风险。\n\n';
+    content+='## Verified source / 核实来源\n';
+    content+='Profitable trading with sec edgar insider data: https://quant.stackexchange.com/questions/86970/profitable-trading-with-sec-edgar-insider-data\n';
+    content+='## Pricing / 定价\n';
+    content+='- Starter / 起始模板: $9 / ¥49\n- Research Bundle / 研究套装: $19 / ¥99\n- Bilingual LMS Kit / 双语课程套件: $39 / ¥199\n';
+    var blob=new Blob([content],{type:'text/markdown;charset=utf-8'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='sec-insider-research-lms-starter.md';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},1000);
+  }
+  fields.forEach(function(id){$(id).addEventListener('input',calculate)});
+  $('download').addEventListener('click',download);
+  $('reset').addEventListener('click',function(){['holding','delay','trade','win','gain','loss','cost'].forEach(function(id, i){var vals=['30','2','10000','55','6','4','.20'];$(id).value=vals[i]});$('lesson').value='SEC Form 4 Insider Trading Research';$('objective').value='检验 SEC EDGAR 内部人申报数据能否形成可执行研究假设，并建立回测指标与课程作业。';calculate()});
+  calculate();
+})();
+</script>
+</body>
+</html>

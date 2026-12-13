@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wasmdroid 零成本部署配置器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#edf3ff;font:16px/1.6 system-ui,sans-serif}main{max-width:880px;margin:32px auto;padding:24px}h1{line-height:1.2}small,.muted{color:#b4c2d8}.card{background:#1b2940;border:1px solid #354763;border-radius:14px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}label{display:block;font-weight:650}select,input{width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #71829b;background:#101827;color:#fff}button{padding:10px 14px;margin:6px 6px 0 0;border:0;border-radius:8px;background:#67e8b5;color:#09251e;font-weight:700;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;padding:16px;border-radius:9px}a{color:#8edcff}.price{font-size:1.1rem;font-weight:700}
+</style></head>
+<body><main>
+<h1>wasmdroid 部署配置器</h1>
+<p>上游项目：<a href="https://github.com/Aditya1404Sal/wasmdroid">https://github.com/Aditya1404Sal/wasmdroid</a>。此工具生成本地源码引导命令；给定仓库上下文未检测到构建/包清单，因此不承诺自动启动应用。MIT 许可：保留源码中的 LICENSE 与署名，不暗示与 Google 或 LineageOS 关联。</p>
+<div class="card"><strong>商店售卖页定价（一次性商品标价）</strong><p class="price">入门 $7 / ¥49　·　实战 $19 / ¥129　·　团队 $29 / ¥199</p><p>cashCostCny = ¥0（卖家基础设施成本；不含个人时间）。</p></div>
+<div class="card grid">
+<label>操作系统<select id="os"><option>macOS</option><option>Linux</option><option>Windows（WSL）</option></select></label>
+<label>安装模式<select id="mode"><option value="native">Native（源码检出）</option><option value="docker">Docker（上游未检测到 Docker 清单）</option></select></label>
+<label>仓库源<select id="mirror"><option value="official">GitHub 官方仓库</option><option value="custom">自定义 Git 镜像 URL</option></select></label>
+<label>镜像 Git URL（可选）<input id="mirrorUrl" type="url" aria-label="自定义 Git 镜像 URL"></label>
+<label>端口（仅记录，不会启动服务）<input id="port" type="number" min="1" max="65535" value="8080"></label>
+</div>
+<div class="card"><h2>命令预览</h2><p id="notice" class="muted"></p><pre id="preview"></pre><button id="copy">复制命令</button><button id="env">下载 .env 说明</button><button id="setup">下载 setup.sh</button></div>
+<div class="card"><h2>零成本执行清单</h2><p>使用 MIT 上游源码与 Git 子模块；不购买服务器、API、广告或域名。先在本机安装 Git 与 Node.js，再运行已下载的安装器。端口目前只是记录值，上游未检测到对应配置入口。</p></div>
+<div class="card"><h2>董事长协助步骤（≤10 分钟）</h2><p>将安装脚本与本页上架到爱发电、面包多或 Gumroad 免费页；粘贴商品说明和 $7/$19/$29、¥49/¥129/¥199 标价，绑定已有收款方式。发布前确认平台当前免费选项与收款设置；不购买付费服务、不发送自动私信。</p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function quote(s){return "'"+s.replace(/'/g,"'\\''")+"'"}
+function update(){
+ const port=$("port").value||"8080",custom=$("mirrorUrl").value.trim();
+ const source=$("mirror").value==="custom"&&custom?` --mirror-url ${quote(custom)}`:"";
+ const mode=$("mode").value;
+ $("preview").textContent=`chmod +x ./install-turnkey.sh\n./install-turnkey.sh --mode ${mode} --port ${quote(port)}${source}`;
+ $("notice").textContent=mode==="docker"?"Docker 模式会被安装器明确拒绝：给定仓库上下文未检测到 Docker 清单。":"Native 模式仅检出源码及声明的子模块；没有检测到上游构建/包清单，故不会虚构启动命令。";
+}
+["os","mode","mirror","mirrorUrl","port"].forEach(id=>$(id).addEventListener("input",update));
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("preview").textContent);$("copy").textContent="已复制"}catch(e){$("copy").textContent="复制失败：请手动选择命令"}});
+function download(name,text){const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$("env").addEventListener("click",()=>download(".env","# wasmdroid turnkey metadata only\n# Upstream consumption was not detected.\nWASMDROID_PORT="+($("port").value||"8080")+"\n"));
+$("setup").addEventListener("click",()=>download("setup.sh","#!/usr/bin/env bash\nset -euo pipefail\n"+$("preview").textContent.split("\n")[1]+"\n"));
+update();
+</script></body></html>

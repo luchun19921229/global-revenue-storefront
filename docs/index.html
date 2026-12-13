@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Zero-Cost Micro-SaaS &amp; Developer Toolkits</title>
+  <style>
+    :root { --bg:#070c16; --panel:#0f172a; --line:#1e293b; --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --gold:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1180px; margin:0 auto; padding:28px 20px 56px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:24px; }
+    h1 { margin:0; font-size:clamp(1.6rem,3.4vw,2.35rem); letter-spacing:-0.02em; }
+    .subtitle { margin:8px 0 0; color:var(--muted); max-width:680px; }
+    .nav-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:20px; }
+    .filter-btn, .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:9px; padding:9px 14px; font-weight:700; font-size:13px; text-decoration:none; cursor:pointer; border:1px solid var(--line); background:var(--panel); color:var(--ink); }
+    .filter-btn.active { background:rgba(56,189,248,0.16); border-color:var(--accent); color:#bae6fd; }
+    .btn.primary { background:var(--accent); color:#04111d; border-color:var(--accent); }
+    .btn.checkout { background:var(--ok); color:#042016; border-color:var(--ok); }
+    .btn.secondary { background:#132038; color:#cbd5e1; }
+    input[type="search"] { background:#0b1323; border:1px solid var(--line); color:var(--ink); border-radius:9px; padding:9px 12px; min-width:240px; font-size:13px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+    .card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .pill { font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; }
+    .pill.product { background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.35); }
+    .pill.bounty { background:rgba(251,191,36,0.14); color:var(--gold); border:1px solid rgba(251,191,36,0.35); }
+    .qa-pill { font-size:12px; color:#34d399; font-weight:700; }
+    h2 { margin:0; font-size:1.12rem; line-height:1.35; }
+    .cn-sub { margin:0; color:#cbd5e1; font-size:13px; }
+    .signal, .model { margin:0; font-size:13px; color:var(--muted); overflow-wrap:anywhere; }
+    .signal a { color:var(--accent); text-decoration:none; }
+    .signal a:hover { text-decoration:underline; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; align-items:center; }
+    .badge-preview { font-size:12px; color:#cbd5e1; background:#091120; border:1px dashed var(--line); padding:6px 10px; border-radius:8px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; border-top:1px dashed var(--line); padding-top:10px; margin-top:auto; }
+    .chip { font-size:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:#7dd3fc; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:3px 8px; border-radius:6px; text-decoration:none; }
+    footer { margin-top:34px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Global Zero-Cost Micro-SaaS &amp; Developer Toolkits</h1>
+        <p class="subtitle">Instant browser-native workbenches, compliance audit kits, and turnkey OSS installers.</p>
+      </div>
+      <div class="nav-actions">
+        <a class="btn checkout" href="https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=custom-integration.yml" target="_blank" rel="noopener">Request Custom B2B Kit</a>
+        <a class="btn secondary" href="./dashboard.html">Executive Radar Dashboard</a>
+        <button id="copyShare" class="btn secondary" type="button">Copy Storefront URL</button>
+        <button id="exportCatalog" class="btn secondary" type="button">Export Catalog JSON</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Catalog filters">
+      <button class="filter-btn active" type="button" data-filter="all">All Kits (10)</button>
+      <button class="filter-btn" type="button" data-filter="product">Commercial Products (8)</button>
+      <button class="filter-btn" type="button" data-filter="bounty">Engineering Bounties (2)</button>
+      <input id="searchBox" type="search" placeholder="Filter by industry, tool, or keyword..." />
+      <span id="statusMsg" style="font-size:12px;color:#34d399;" aria-live="polite"></span>
+    </section>
+
+    <main class="grid" id="catalogGrid">
+      <article class="card" data-category="product" data-squad="squad-growth">
+        <div class="card-top">
+          <span class="pill product">Finance, Tax &amp; Trade</span>
+          <span class="qa-pill">2026-12-13 · QA 97 (PASS)</span>
+        </div>
+        <h2>Market making in prediction markets (Kalshi/Polymarket): what changes in the CLOB stochastic control problem? [closed]</h2>
+        <p class="cn-sub">全球教育/量化/多语种数字资产战队 · <strong>$9-$39</strong> · Zero-Server Static Kit</p>
+        <p class="signal">Verified demand source: <a href="https://quant.stackexchange.com/questions/85852/market-making-in-prediction-markets-kalshi-polymarket-what-changes-in-the-clo" target="_blank" rel="noopener">https://quant.stackexchange.com/questions/85852/market-making-in-prediction-markets-kalshi-polymarket-what-changes-in-the-clo</a></p>
+        <p class="model">交互式计算器/模板预览页 + 双语长尾流量导流变现 ($9-$39 / ¥49-¥199)</p>
+        <div class="actions">
+          <a class="btn primary" href="./catalog/2026-12-13-squad-growth-f224ec9f/digital-asset-preview.html" target="_blank" rel="noopener">Launch Live Workbench →</a>
+          <a class="btn checkout" data-squad="squad-growth" href="https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&amp;title=%5BOrder%5D%20squad-growth%20%C2%B7%20Market%20making%20in%20prediction%20markets%20(Kalshi%2FPoly" target="_blank" rel="noopener">Order Commercial License ($9-$39)</a>
+          <a class="btn secondary" href="https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-growth-release.tar.gz" target="_blank" rel="noopener">Download Starter (.tar.gz)</a>
+        </div>
+        <div class="chips"><a class="chip" href="./catalog/2026-12-13-squad-growth-f224ec9f/digital-asset-preview.html" target="_blank" rel="noopener">digital-asset-preview.html</a> <a class="chip" href="./catalog/2026-12-13-squad-growth-f224ec9f/MULTILINGUAL_DISTRIBUTION_PACK.md" target="_blank" rel="noopener">MULTILINGUAL_DISTRIBUTION_PACK.md</a></div>
+      </article>
+<article class="card" data-category="product" data-squad="squad-microsaas">
+        <div class="card-top">
+          <span class="pill product">Finance, Tax &amp; Trade</span>
+          <span class="qa-pill">2026-12-13 · QA 96 (PASS)</span>
+        </div>
+        <h2>[PDF Invoices &amp; Packing Slips for WooCommerce] Composite Product Component Prices Missing in Version 6.0.1</h2>
+        <p class="cn-sub">全球垂直行业微 SaaS 与商家工具战队 · <strong>$9-$49</strong> · Zero-Server Static Kit</p>
+        <p class="signal">Verified demand source: <a href="https://wordpress.org/support/topic/composite-product-component-prices-missing-in-version-6-0-1/" target="_blank" rel="noopener">https://wordpress.org/support/topic/composite-product-component-prices-missing-in-version-6-0-1/</a></p>
+        <p class="model">零服务器单文件可交互 Micro-SaaS 应用 + 即插即用计算模块 ($9-$49 / ¥69-¥299)</p>
+        <div class="actions">
+          <a class="btn primary" href="./catalog/2026-12-13-squad-microsaas-ded608ea/mvp-landing.html" target="_blank" rel="noopener">Launch Live Workbench →</a>
+          <a class="btn checkout" data-squad="squad-microsaas" href="https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&amp;title=%5BOrder%5D%20squad-microsaas%20%C2%B7%20%5BPDF%20Invoices%20%26%20Packing%20Slips%20for%20WooCommerce%5D%20C" target="_blank" rel="noopener">Order Commercial License ($9-$49)</a>
+          <a class="btn secondary" href="https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-microsaas-release.tar.gz" target="_blank" rel="noopener">Download Starter (.tar.gz)</a>
+        </div>
+        <div class="chips"><a class="chip" href="./catalog/2026-12-13-squad-microsaas-ded608ea/mvp-landing.html" target="_blank" rel="noopener">mvp-landing.html</a> <a class="chip" href="./catalog/2026-12-13-squad-microsaas-ded608ea/merchant-integration.mjs" target="_blank" rel="noopener">merchant-integration.mjs</a></div>
+      </article>
+<article class="card" data-category="product" data-squad="squad-devtools">
+        <div class="card-top">
+          <span class="pill product">B2B SaaS &amp; Automation</span>
+          <span class="qa-pill">2026-12-13 · QA 99 (PASS)</span>
+        </div>
+        <h2>ACE-Music/ACE-Music-V1-Flash (★1358)</h2>
+        <p class="cn-sub">全球开发者与宽松开源复刻战队 · <strong>$7-$29</strong> · Zero-Server Static Kit</p>
+        <p class="signal">Verified demand source: <a href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank" rel="noopener">https://github.com/ACE-Music/ACE-Music-V1-Flash</a></p>
+        <p class="model">宽松开源项目中文一键部署脚本 + 商店售卖页 + 实战指南 (¥49-¥199 · $7-$29)</p>
+        <div class="actions">
+          <a class="btn primary" href="./catalog/2026-12-13-squad-devtools-682e7fae/turnkey-storefront.html" target="_blank" rel="noopener">Launch Live Workbench →</a>
+          <a class="btn checkout" data-squad="squad-devtools" href="https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&amp;title=%5BOrder%5D%20squad-devtools%20%C2%B7%20ACE-Music%2FACE-Music-V1-Flash%20(%E2%98%851358)" target="_blank" rel="noopener">Order Commercial License ($7-$29)</a>
+          <a class="btn secondary" href="https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-devtools-release.tar.gz" target="_blank" rel="noopener">Download Starter (.tar.gz)</a>
+        </div>
+        <div class="chips"><a class="chip" href="./catalog/2026-12-13-squad-devtools-682e7fae/install-turnkey.sh" target="_blank" rel="noopener">install-turnkey.sh</a> <a class="chip" href="./catalog/2026-12-13-squad-devtools-682e7fae/turnkey-storefront.html" target="_blank" rel="noopener">turnkey-storefront.html</a> <a class="chip" href="./catalog/2026-12-13-squad-devtools-682e7fae/PRODUCT_SPEC_AND_LAUNCH.md" target="_blank" rel="noopener">PRODUCT_SPEC_AND_LAUNCH.md</a></div>
+      </article>
+<article class="card" data-category="bounty" data-squad="squad-bounty">
+        <div class="card-top">
+          <span class="pill bounty">Engineering Bounty Proof</span>
+          <span class="qa-pill">2026-12-12 · QA 97 (PASS)</span>
+        </div>
+        <h2>[Bounty · getdozer/dozer] Create an Introductory Video for Dozer</h2>
+        <p class="cn-sub">全球可信开源高额赏金战队 (&gt;=100★) · <strong>$21000-$21000</strong> · Zero-Server Static Kit</p>
+        <p class="signal">Verified demand source: <a href="https://github.com/getdozer/dozer/issues/1631" target="_blank" rel="noopener">https://github.com/getdozer/dozer/issues/1631</a></p>
+        <p class="model">可信高星仓库 Algora 美元赏金 PR 代码实现+单测交付 ($50-$2,340/单，¥0 垫资 100% 毛利)</p>
+        <div class="actions">
+          <a class="btn primary" href="./catalog/2026-12-12-squad-bounty-e3b75c86/verify-repro.sh" target="_blank" rel="noopener">Inspect Verified Kit →</a>
+          <a class="btn secondary" href="https://github.com/getdozer/dozer/issues/1631" target="_blank" rel="noopener">View Upstream Bounty Issue</a>
+          
+        </div>
+        <div class="chips"><a class="chip" href="./catalog/2026-12-12-squad-bounty-e3b75c86/verify-repro.sh" target="_blank" rel="noopener">verify-repro.sh</a> <a class="chip" href="./catalog/2026-12-12-squad-bounty-e3b75c86/bounty_solution.py" target="_blank" rel="noopener">bounty_solution.py</a> <a class="chip" href="./catalog/2026-12-12-squad-bounty-e3b75c86/PROPOSAL_AND_SOLUTION_PLAN.md" target="_blank" rel="noopener">PROPOSAL_AND_SOLUTION_PLAN.md</a></div>
+      </article>
+<article class="card" data-category="bounty" data-squad="squad-bounty">
+        <div class="card-top">
+          <span class="pill bounty">Engineering Bounty Proof</span>
+          <span class="qa-pill">2026-12-12 · QA 78 (PASS)</span>
+        </div>
+        <h2>[Bounty · onyx-dot-app/onyx] Jira Service Management Connector</h2>
+        <p class="cn-sub">全球可信开源高额赏金战队 (&gt;=100★) · <strong>$250-$250</strong> · Zero-Server Static Kit</p>
+        <p class="signal">Verified demand source: <a href="https://github.com/onyx-dot-app/onyx/issues/2281" target="_blank" rel="noopener">https://github.com/onyx-dot-app/onyx/issues/2281</a></p>
+        <p class="model">可信高星仓库 Algora 美元赏金 PR 代码实现+单测交付 ($50-$2,340/单，¥0 垫资 100% 毛利)</p>
+        <div class="actions">
+          <a class="btn primary" href="./catalog/2026-12-12-squad-bounty-bf63de45/verify-repro.sh" target="_blank" rel="noopener">Inspect Verified Kit →</a>
+          <a class="btn secondary" href="https://github.com/onyx-dot-app/onyx/issues/2281" target="_blank" rel="noopener">View Upstream Bounty Issue</a>
+          
+        </div>
+        <div class="chips"><a class="chip" href="./catalog/2026-12-12-squad-bounty-bf63de45/verify-repro.sh" target="_blank" rel="noopener">verify-repro.sh</a> <a class="chip" href="./catalog/2026-12-12-squad-bounty-bf63de45/bounty_solution.py" target="_blank" rel="noopener">bounty_solution.py</a> <a class="chip" href="./catalog/2026-12-12-squad-bounty-bf63de45/PROPOSAL_AND_SOLUTION_PLAN.md" target="_blank" rel="noopener">PROPOSAL_AND_SOLUTION_PLAN.md</a></div>
+      </article>
+<article class="card" data-category="product" data-squad="squad-devtools">
+        <div class="card-top">
+          <span class="pill product">B2B SaaS &amp; Automation</span>
+          <span class="qa-pill">2026-12-12 · QA 96 (PASS)</span>
+        </div>
+        <h2>Aditya1404Sal/wasmdroid (★1401)</h2>
+        <p class="cn-sub">全球开发者与宽松开源复刻战队 · <strong>$7-$29</strong> · Zero-Server Static Kit</p>
+        <p class="signal">Verified demand source: <a href="https://github.com/Aditya1404Sal/wasmdroid" target="_blank" rel="noopener">https://github.com/Aditya1404Sal/wasmdroid</a></p>
+        <p class="model">宽松开源项目中文一键部署脚本 + 商店售卖页 + 实战指南 (¥49-¥199 · $7-$29)</p>
+        <div class="actions">
+          <a class="btn primary" href="./catalog/2026-12-12-squad-devtools-15b109dc/turnkey-storefront.html" target="_blank" rel="noopener">Launch Live Workbench →</a>
+          <a class="btn checkout" data-squad="squad-devtools" href="https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&amp;title=%5BOrder%5D%20squad-devtools%20%C2%B7%20Aditya1404Sal%2Fwasmdroid%20(%E2%98%851401)" target="_blank" rel="noopener">Order Commercial License ($7-$29)</a>
+          <a class="btn secondary" href="https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-devtools-release.tar.gz" target="_blank" rel="noopener">Download Starter (.tar.gz)</a>
+        </div>
+        <div class="chips"><a class="chip" href="./catalog/2026-12-12-squad-devtools-15b109dc/install-turnkey.sh" target="_blank" rel="noopener">install-turnkey.sh</a> <a class="chip" href="./catalog/2026-12-12-squad-devtools-15b109dc/turnkey-storefront.html" target="_blank" rel="noopener">turnkey-storefront.html</a> <a class="chip" href="./catalog/2026-12-12-squad-devtools-15b109dc/PRODUCT_SPEC_AND_LAUNCH.md" target="_blank" rel="noopener">PRODUCT_SPEC_AND_LAUNCH.md</a></div>
+      </article>
+<article class="card" data-category="product" data-squad="squad-growth">
+        <div class="card-top">
+          <span class="pill product">Finance, Tax &amp; Trade</span>
+          <span class="qa-pill">2026-12-12 · QA 96 (PASS)</span>
+        </div>
+        <h2>Profitable trading with sec edgar insider data</h2>
+        <p class="cn-sub">全球教育/量化/多语种数字资产战队 · <strong>$9-$39</strong> · Zero-Server Static Kit</p>
+        <p class="signal">Verified demand source: <a href="https://quant.stackexchange.com/questions/86970/profitable-trading-with-sec-edgar-insider-data" target="_blank" rel="noopener">https://quant.stackexchange.com/questions/86970/profitable-trading-with-sec-edgar-insider-data</a></p>
+        <p class="model">交互式计算器/模板预览页 + 双语长尾流量导流变现 ($9-$39 / ¥49-¥199)</p>
+        <div class="actions">
+          <a class="btn primary" href="./catalog/2026-12-12-squad-growth-36429284/digital-asset-preview.html" target="_blank" rel="noopener">Launch Live Workbench →</a>
+          <a class="btn checkout" data-squad="squad-growth" href="https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&amp;title=%5BOrder%5D%20squad-growth%20%C2%B7%20Profitable%20trading%20with%20sec%20edgar%20insider%20data" target="_blank" rel="noopener">Order Commercial License ($9-$39)</a>
+          <a class="btn secondary" href="https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-growth-release.tar.gz" target="_blank" rel="noopener">Download Starter (.tar.gz)</a>
+        </div>
+        <div class="chips"><a class="chip" href="./catalog/2026-12-12-squad-growth-36429284/digital-asset-preview.html" target="_blank" rel="noopener">digital-asset-preview.html</a> <a class="chip" href="./catalog/2026-12-12-squad-growth-36429284/MULTILINGUAL_DISTRIBUTION_PACK.md" target="_blank" rel="noopener">MULTILINGUAL_DISTRIBUTION_PACK.md</a></div>
+      </article>
+<article class="card" data-category="product" data-squad="squad-microsaas">
+        <div class="card-top">
+          <span class="pill product">Global E-Commerce &amp; Retail</span>
+          <span class="qa-pill">2026-12-12 · QA 96 (PASS)</span>
+        </div>
+        <h2>[WooCommerce] Proportional shipping VAT for mixed tax rates with fixed gross shipping price</h2>
+        <p class="cn-sub">全球垂直行业微 SaaS 与商家工具战队 · <strong>$9-$49</strong> · Zero-Server Static Kit</p>
+        <p class="signal">Verified demand source: <a href="https://wordpress.org/support/topic/proportional-shipping-vat-for-mixed-tax-rates-with-fixed-gross-shipping-price/" target="_blank" rel="noopener">https://wordpress.org/support/topic/proportional-shipping-vat-for-mixed-tax-rates-with-fixed-gross-shipping-price/</a></p>
+        <p class="model">零服务器单文件可交互 Micro-SaaS 应用 + 即插即用计算模块 ($9-$49 / ¥69-¥299)</p>
+        <div class="actions">
+          <a class="btn primary" href="./catalog/2026-12-12-squad-microsaas-ebce93e8/mvp-landing.html" target="_blank" rel="noopener">Launch Live Workbench →</a>
+          <a class="btn checkout" data-squad="squad-microsaas" href="https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&amp;title=%5BOrder%5D%20squad-microsaas%20%C2%B7%20%5BWooCommerce%5D%20Proportional%20shipping%20VAT%20for%20mixe" target="_blank" rel="noopener">Order Commercial License ($9-$49)</a>
+          <a class="btn secondary" href="https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-microsaas-release.tar.gz" target="_blank" rel="noopener">Download Starter (.tar.gz)</a>
+        </div>
+        <div class="chips"><a class="chip" href="./catalog/2026-12-12-squad-microsaas-ebce93e8/mvp-landing.html" target="_blank" rel="noopener">mvp-landing.html</a> <a class="chip" href="./catalog/2026-12-12-squad-microsaas-ebce93e8/merchant-integration.mjs" target="_blank" rel="noopener">merchant-integration.mjs</a></div>
+      </article>
+<article class="card" data-category="product" data-squad="squad-compliance">
+        <div class="card-top">
+          <span class="pill product">Finance, Tax &amp; Trade</span>
+          <span class="qa-pill">2026-12-12 · QA 100 (PASS)</span>
+        </div>
+        <h2>SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violations</h2>
+        <p class="cn-sub">全球合规与跨境 B2B 哨兵战队 · <strong>$29-$99</strong> · Zero-Server Static Kit</p>
+        <p class="signal">Verified demand source: <a href="https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations" target="_blank" rel="noopener">https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations</a></p>
+        <p class="model">交互式法规自查网页工具 + B2B 变更实时订阅 (¥19.9/首月 · ¥399/年 · ¥1,299 白标 / $29-$99/mo)</p>
+        <div class="actions">
+          <a class="btn primary" href="./catalog/2026-12-12-squad-compliance-c13e3cc7/compliance-checker.html" target="_blank" rel="noopener">Launch Live Workbench →</a>
+          <a class="btn checkout" data-squad="squad-compliance" href="https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&amp;title=%5BOrder%5D%20squad-compliance%20%C2%B7%20SEC%20Charges%20Morgan%20Stanley%20Entities%20with%20Securit" target="_blank" rel="noopener">Order Commercial License ($29-$99)</a>
+          <a class="btn secondary" href="https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-compliance-release.tar.gz" target="_blank" rel="noopener">Download Starter (.tar.gz)</a>
+        </div>
+        <div class="chips"><a class="chip" href="./catalog/2026-12-12-squad-compliance-c13e3cc7/compliance-checker.html" target="_blank" rel="noopener">compliance-checker.html</a> <a class="chip" href="./catalog/2026-12-12-squad-compliance-c13e3cc7/CLIENT_ALERT_BRIEF.md" target="_blank" rel="noopener">CLIENT_ALERT_BRIEF.md</a></div>
+      </article>
+<article class="card" data-category="product" data-squad="squad-devtools">
+        <div class="card-top">
+          <span class="pill product">Finance, Tax &amp; Trade</span>
+          <span class="qa-pill">2026-12-12 · QA 92 (PASS)</span>
+        </div>
+        <h2>51bodila/quant-trading-math (★3573)</h2>
+        <p class="cn-sub">全球开发者与宽松开源复刻战队 · <strong>$7-$29</strong> · Zero-Server Static Kit</p>
+        <p class="signal">Verified demand source: <a href="https://github.com/51bodila/quant-trading-math" target="_blank" rel="noopener">https://github.com/51bodila/quant-trading-math</a></p>
+        <p class="model">宽松开源项目中文一键部署脚本 + 商店售卖页 + 实战指南 (¥49-¥199 · $7-$29)</p>
+        <div class="actions">
+          <a class="btn primary" href="./catalog/2026-12-12-squad-devtools-6ac84088/turnkey-storefront.html" target="_blank" rel="noopener">Launch Live Workbench →</a>
+          <a class="btn checkout" data-squad="squad-devtools" href="https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&amp;title=%5BOrder%5D%20squad-devtools%20%C2%B7%2051bodila%2Fquant-trading-math%20(%E2%98%853573)" target="_blank" rel="noopener">Order Commercial License ($7-$29)</a>
+          <a class="btn secondary" href="https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-devtools-release.tar.gz" target="_blank" rel="noopener">Download Starter (.tar.gz)</a>
+        </div>
+        <div class="chips"><a class="chip" href="./catalog/2026-12-12-squad-devtools-6ac84088/install-turnkey.sh" target="_blank" rel="noopener">install-turnkey.sh</a> <a class="chip" href="./catalog/2026-12-12-squad-devtools-6ac84088/turnkey-storefront.html" target="_blank" rel="noopener">turnkey-storefront.html</a> <a class="chip" href="./catalog/2026-12-12-squad-devtools-6ac84088/PRODUCT_SPEC_AND_LAUNCH.md" target="_blank" rel="noopener">PRODUCT_SPEC_AND_LAUNCH.md</a></div>
+      </article>
+    </main>
+
+    <footer>
+      <span>Instant self-serve browser workbenches · Submit commercial license or custom integration orders via GitHub Issue form.</span>
+      <span>100% Static · Zero Paid Infrastructure · Built 2026-12-13</span>
+    </footer>
+  </div>
+
+  <script id="catalog-data" type="application/json">{
+  "generatedAt": "2026-12-13T07:23:16.637Z",
+  "brandTitle": "Global Zero-Cost Micro-SaaS & Developer Toolkits",
+  "repoSlug": "luchun19921229/global-revenue-storefront",
+  "products": [
+    {
+      "itemSlug": "2026-12-13-squad-growth-f224ec9f",
+      "squadId": "squad-growth",
+      "name": "全球教育/量化/多语种数字资产战队",
+      "englishName": "Global Education, Quant & Multilingual Digital Assets",
+      "category": "product",
+      "industry": "Finance, Tax & Trade",
+      "signalTitle": "Market making in prediction markets (Kalshi/Polymarket): what changes in the CLOB stochastic control problem? [closed]",
+      "signalUrl": "https://quant.stackexchange.com/questions/85852/market-making-in-prediction-markets-kalshi-polymarket-what-changes-in-the-clo",
+      "monetizationModel": "交互式计算器/模板预览页 + 双语长尾流量导流变现 ($9-$39 / ¥49-¥199)",
+      "qaAgent": "hermes",
+      "qaScore": 97,
+      "qaVerdict": "PASS",
+      "dateStr": "2026-12-13",
+      "revenueRangeUsd": "$9-$39",
+      "primaryHtml": "./catalog/2026-12-13-squad-growth-f224ec9f/digital-asset-preview.html",
+      "primaryLink": "./catalog/2026-12-13-squad-growth-f224ec9f/digital-asset-preview.html",
+      "files": [
+        {
+          "name": "digital-asset-preview.html",
+          "href": "./catalog/2026-12-13-squad-growth-f224ec9f/digital-asset-preview.html"
+        },
+        {
+          "name": "MULTILINGUAL_DISTRIBUTION_PACK.md",
+          "href": "./catalog/2026-12-13-squad-growth-f224ec9f/MULTILINGUAL_DISTRIBUTION_PACK.md"
+        }
+      ],
+      "checkoutUrl": "https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&title=%5BOrder%5D%20squad-growth%20%C2%B7%20Market%20making%20in%20prediction%20markets%20(Kalshi%2FPoly",
+      "releaseDownloadUrl": "https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-growth-release.tar.gz",
+      "bundleFile": "squad-growth-release.tar.gz"
+    },
+    {
+      "itemSlug": "2026-12-13-squad-microsaas-ded608ea",
+      "squadId": "squad-microsaas",
+      "name": "全球垂直行业微 SaaS 与商家工具战队",
+      "englishName": "Global Vertical Micro-SaaS & Merchant Tool Lab",
+      "category": "product",
+      "industry": "Finance, Tax & Trade",
+      "signalTitle": "[PDF Invoices & Packing Slips for WooCommerce] Composite Product Component Prices Missing in Version 6.0.1",
+      "signalUrl": "https://wordpress.org/support/topic/composite-product-component-prices-missing-in-version-6-0-1/",
+      "monetizationModel": "零服务器单文件可交互 Micro-SaaS 应用 + 即插即用计算模块 ($9-$49 / ¥69-¥299)",
+      "qaAgent": "hermes",
+      "qaScore": 96,
+      "qaVerdict": "PASS",
+      "dateStr": "2026-12-13",
+      "revenueRangeUsd": "$9-$49",
+      "primaryHtml": "./catalog/2026-12-13-squad-microsaas-ded608ea/mvp-landing.html",
+      "primaryLink": "./catalog/2026-12-13-squad-microsaas-ded608ea/mvp-landing.html",
+      "files": [
+        {
+          "name": "mvp-landing.html",
+          "href": "./catalog/2026-12-13-squad-microsaas-ded608ea/mvp-landing.html"
+        },
+        {
+          "name": "merchant-integration.mjs",
+          "href": "./catalog/2026-12-13-squad-microsaas-ded608ea/merchant-integration.mjs"
+        }
+      ],
+      "checkoutUrl": "https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&title=%5BOrder%5D%20squad-microsaas%20%C2%B7%20%5BPDF%20Invoices%20%26%20Packing%20Slips%20for%20WooCommerce%5D%20C",
+      "releaseDownloadUrl": "https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-microsaas-release.tar.gz",
+      "bundleFile": "squad-microsaas-release.tar.gz"
+    },
+    {
+      "itemSlug": "2026-12-13-squad-devtools-682e7fae",
+      "squadId": "squad-devtools",
+      "name": "全球开发者与宽松开源复刻战队",
+      "englishName": "Global DevTools & Permissive OSS Product Factory",
+      "category": "product",
+      "industry": "B2B SaaS & Automation",
+      "signalTitle": "ACE-Music/ACE-Music-V1-Flash (★1358)",
+      "signalUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "monetizationModel": "宽松开源项目中文一键部署脚本 + 商店售卖页 + 实战指南 (¥49-¥199 · $7-$29)",
+      "qaAgent": "hermes",
+      "qaScore": 99,
+      "qaVerdict": "PASS",
+      "dateStr": "2026-12-13",
+      "revenueRangeUsd": "$7-$29",
+      "primaryHtml": "./catalog/2026-12-13-squad-devtools-682e7fae/turnkey-storefront.html",
+      "primaryLink": "./catalog/2026-12-13-squad-devtools-682e7fae/turnkey-storefront.html",
+      "files": [
+        {
+          "name": "install-turnkey.sh",
+          "href": "./catalog/2026-12-13-squad-devtools-682e7fae/install-turnkey.sh"
+        },
+        {
+          "name": "turnkey-storefront.html",
+          "href": "./catalog/2026-12-13-squad-devtools-682e7fae/turnkey-storefront.html"
+        },
+        {
+          "name": "PRODUCT_SPEC_AND_LAUNCH.md",
+          "href": "./catalog/2026-12-13-squad-devtools-682e7fae/PRODUCT_SPEC_AND_LAUNCH.md"
+        }
+      ],
+      "checkoutUrl": "https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&title=%5BOrder%5D%20squad-devtools%20%C2%B7%20ACE-Music%2FACE-Music-V1-Flash%20(%E2%98%851358)",
+      "releaseDownloadUrl": "https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-devtools-release.tar.gz",
+      "bundleFile": "squad-devtools-release.tar.gz"
+    },
+    {
+      "itemSlug": "2026-12-12-squad-bounty-e3b75c86",
+      "squadId": "squad-bounty",
+      "name": "全球可信开源高额赏金战队 (>=100★)",
+      "englishName": "Global Trusted High-Bounty Cash Squad",
+      "category": "bounty",
+      "industry": "Developer Tools & AI Infra",
+      "signalTitle": "[Bounty · getdozer/dozer] Create an Introductory Video for Dozer",
+      "signalUrl": "https://github.com/getdozer/dozer/issues/1631",
+      "monetizationModel": "可信高星仓库 Algora 美元赏金 PR 代码实现+单测交付 ($50-$2,340/单，¥0 垫资 100% 毛利)",
+      "qaAgent": "hermes",
+      "qaScore": 97,
+      "qaVerdict": "PASS",
+      "dateStr": "2026-12-12",
+      "revenueRangeUsd": "$21000-$21000",
+      "primaryHtml": null,
+      "primaryLink": "./catalog/2026-12-12-squad-bounty-e3b75c86/verify-repro.sh",
+      "files": [
+        {
+          "name": "verify-repro.sh",
+          "href": "./catalog/2026-12-12-squad-bounty-e3b75c86/verify-repro.sh"
+        },
+        {
+          "name": "bounty_solution.py",
+          "href": "./catalog/2026-12-12-squad-bounty-e3b75c86/bounty_solution.py"
+        },
+        {
+          "name": "PROPOSAL_AND_SOLUTION_PLAN.md",
+          "href": "./catalog/2026-12-12-squad-bounty-e3b75c86/PROPOSAL_AND_SOLUTION_PLAN.md"
+        }
+      ],
+      "checkoutUrl": "https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&title=%5BOrder%5D%20squad-bounty%20%C2%B7%20%5BBounty%20%C2%B7%20getdozer%2Fdozer%5D%20Create%20an%20Introductory",
+      "releaseDownloadUrl": "https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-bounty-release.tar.gz",
+      "bundleFile": "squad-bounty-release.tar.gz"
+    },
+    {
+      "itemSlug": "2026-12-12-squad-bounty-bf63de45",
+      "squadId": "squad-bounty",
+      "name": "全球可信开源高额赏金战队 (>=100★)",
+      "englishName": "Global Trusted High-Bounty Cash Squad",
+      "category": "bounty",
+      "industry": "Global E-Commerce & Retail",
+      "signalTitle": "[Bounty · onyx-dot-app/onyx] Jira Service Management Connector",
+      "signalUrl": "https://github.com/onyx-dot-app/onyx/issues/2281",
+      "monetizationModel": "可信高星仓库 Algora 美元赏金 PR 代码实现+单测交付 ($50-$2,340/单，¥0 垫资 100% 毛利)",
+      "qaAgent": "copilot",
+      "qaScore": 78,
+      "qaVerdict": "PASS",
+      "dateStr": "2026-12-12",
+      "revenueRangeUsd": "$250-$250",
+      "primaryHtml": null,
+      "primaryLink": "./catalog/2026-12-12-squad-bounty-bf63de45/verify-repro.sh",
+      "files": [
+        {
+          "name": "verify-repro.sh",
+          "href": "./catalog/2026-12-12-squad-bounty-bf63de45/verify-repro.sh"
+        },
+        {
+          "name": "bounty_solution.py",
+          "href": "./catalog/2026-12-12-squad-bounty-bf63de45/bounty_solution.py"
+        },
+        {
+          "name": "PROPOSAL_AND_SOLUTION_PLAN.md",
+          "href": "./catalog/2026-12-12-squad-bounty-bf63de45/PROPOSAL_AND_SOLUTION_PLAN.md"
+        }
+      ],
+      "checkoutUrl": "https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&title=%5BOrder%5D%20squad-bounty%20%C2%B7%20%5BBounty%20%C2%B7%20onyx-dot-app%2Fonyx%5D%20Jira%20Service%20Manage",
+      "releaseDownloadUrl": "https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-bounty-release.tar.gz",
+      "bundleFile": "squad-bounty-release.tar.gz"
+    },
+    {
+      "itemSlug": "2026-12-12-squad-devtools-15b109dc",
+      "squadId": "squad-devtools",
+      "name": "全球开发者与宽松开源复刻战队",
+      "englishName": "Global DevTools & Permissive OSS Product Factory",
+      "category": "product",
+      "industry": "B2B SaaS & Automation",
+      "signalTitle": "Aditya1404Sal/wasmdroid (★1401)",
+      "signalUrl": "https://github.com/Aditya1404Sal/wasmdroid",
+      "monetizationModel": "宽松开源项目中文一键部署脚本 + 商店售卖页 + 实战指南 (¥49-¥199 · $7-$29)",
+      "qaAgent": "hermes",
+      "qaScore": 96,
+      "qaVerdict": "PASS",
+      "dateStr": "2026-12-12",
+      "revenueRangeUsd": "$7-$29",
+      "primaryHtml": "./catalog/2026-12-12-squad-devtools-15b109dc/turnkey-storefront.html",
+      "primaryLink": "./catalog/2026-12-12-squad-devtools-15b109dc/turnkey-storefront.html",
+      "files": [
+        {
+          "name": "install-turnkey.sh",
+          "href": "./catalog/2026-12-12-squad-devtools-15b109dc/install-turnkey.sh"
+        },
+        {
+          "name": "turnkey-storefront.html",
+          "href": "./catalog/2026-12-12-squad-devtools-15b109dc/turnkey-storefront.html"
+        },
+        {
+          "name": "PRODUCT_SPEC_AND_LAUNCH.md",
+          "href": "./catalog/2026-12-12-squad-devtools-15b109dc/PRODUCT_SPEC_AND_LAUNCH.md"
+        }
+      ],
+      "checkoutUrl": "https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&title=%5BOrder%5D%20squad-devtools%20%C2%B7%20Aditya1404Sal%2Fwasmdroid%20(%E2%98%851401)",
+      "releaseDownloadUrl": "https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-devtools-release.tar.gz",
+      "bundleFile": "squad-devtools-release.tar.gz"
+    },
+    {
+      "itemSlug": "2026-12-12-squad-growth-36429284",
+      "squadId": "squad-growth",
+      "name": "全球教育/量化/多语种数字资产战队",
+      "englishName": "Global Education, Quant & Multilingual Digital Assets",
+      "category": "product",
+      "industry": "Finance, Tax & Trade",
+      "signalTitle": "Profitable trading with sec edgar insider data",
+      "signalUrl": "https://quant.stackexchange.com/questions/86970/profitable-trading-with-sec-edgar-insider-data",
+      "monetizationModel": "交互式计算器/模板预览页 + 双语长尾流量导流变现 ($9-$39 / ¥49-¥199)",
+      "qaAgent": "hermes",
+      "qaScore": 96,
+      "qaVerdict": "PASS",
+      "dateStr": "2026-12-12",
+      "revenueRangeUsd": "$9-$39",
+      "primaryHtml": "./catalog/2026-12-12-squad-growth-36429284/digital-asset-preview.html",
+      "primaryLink": "./catalog/2026-12-12-squad-growth-36429284/digital-asset-preview.html",
+      "files": [
+        {
+          "name": "digital-asset-preview.html",
+          "href": "./catalog/2026-12-12-squad-growth-36429284/digital-asset-preview.html"
+        },
+        {
+          "name": "MULTILINGUAL_DISTRIBUTION_PACK.md",
+          "href": "./catalog/2026-12-12-squad-growth-36429284/MULTILINGUAL_DISTRIBUTION_PACK.md"
+        }
+      ],
+      "checkoutUrl": "https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&title=%5BOrder%5D%20squad-growth%20%C2%B7%20Profitable%20trading%20with%20sec%20edgar%20insider%20data",
+      "releaseDownloadUrl": "https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-growth-release.tar.gz",
+      "bundleFile": "squad-growth-release.tar.gz"
+    },
+    {
+      "itemSlug": "2026-12-12-squad-microsaas-ebce93e8",
+      "squadId": "squad-microsaas",
+      "name": "全球垂直行业微 SaaS 与商家工具战队",
+      "englishName": "Global Vertical Micro-SaaS & Merchant Tool Lab",
+      "category": "product",
+      "industry": "Global E-Commerce & Retail",
+      "signalTitle": "[WooCommerce] Proportional shipping VAT for mixed tax rates with fixed gross shipping price",
+      "signalUrl": "https://wordpress.org/support/topic/proportional-shipping-vat-for-mixed-tax-rates-with-fixed-gross-shipping-price/",
+      "monetizationModel": "零服务器单文件可交互 Micro-SaaS 应用 + 即插即用计算模块 ($9-$49 / ¥69-¥299)",
+      "qaAgent": "hermes",
+      "qaScore": 96,
+      "qaVerdict": "PASS",
+      "dateStr": "2026-12-12",
+      "revenueRangeUsd": "$9-$49",
+      "primaryHtml": "./catalog/2026-12-12-squad-microsaas-ebce93e8/mvp-landing.html",
+      "primaryLink": "./catalog/2026-12-12-squad-microsaas-ebce93e8/mvp-landing.html",
+      "files": [
+        {
+          "name": "mvp-landing.html",
+          "href": "./catalog/2026-12-12-squad-microsaas-ebce93e8/mvp-landing.html"
+        },
+        {
+          "name": "merchant-integration.mjs",
+          "href": "./catalog/2026-12-12-squad-microsaas-ebce93e8/merchant-integration.mjs"
+        }
+      ],
+      "checkoutUrl": "https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&title=%5BOrder%5D%20squad-microsaas%20%C2%B7%20%5BWooCommerce%5D%20Proportional%20shipping%20VAT%20for%20mixe",
+      "releaseDownloadUrl": "https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-microsaas-release.tar.gz",
+      "bundleFile": "squad-microsaas-release.tar.gz"
+    },
+    {
+      "itemSlug": "2026-12-12-squad-compliance-c13e3cc7",
+      "squadId": "squad-compliance",
+      "name": "全球合规与跨境 B2B 哨兵战队",
+      "englishName": "Global Compliance & Cross-Border Sentinel",
+      "category": "product",
+      "industry": "Finance, Tax & Trade",
+      "signalTitle": "SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violations",
+      "signalUrl": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+      "monetizationModel": "交互式法规自查网页工具 + B2B 变更实时订阅 (¥19.9/首月 · ¥399/年 · ¥1,299 白标 / $29-$99/mo)",
+      "qaAgent": "hermes",
+      "qaScore": 100,
+      "qaVerdict": "PASS",
+      "dateStr": "2026-12-12",
+      "revenueRangeUsd": "$29-$99",
+      "primaryHtml": "./catalog/2026-12-12-squad-compliance-c13e3cc7/compliance-checker.html",
+      "primaryLink": "./catalog/2026-12-12-squad-compliance-c13e3cc7/compliance-checker.html",
+      "files": [
+        {
+          "name": "compliance-checker.html",
+          "href": "./catalog/2026-12-12-squad-compliance-c13e3cc7/compliance-checker.html"
+        },
+        {
+          "name": "CLIENT_ALERT_BRIEF.md",
+          "href": "./catalog/2026-12-12-squad-compliance-c13e3cc7/CLIENT_ALERT_BRIEF.md"
+        }
+      ],
+      "checkoutUrl": "https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&title=%5BOrder%5D%20squad-compliance%20%C2%B7%20SEC%20Charges%20Morgan%20Stanley%20Entities%20with%20Securit",
+      "releaseDownloadUrl": "https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-compliance-release.tar.gz",
+      "bundleFile": "squad-compliance-release.tar.gz"
+    },
+    {
+      "itemSlug": "2026-12-12-squad-devtools-6ac84088",
+      "squadId": "squad-devtools",
+      "name": "全球开发者与宽松开源复刻战队",
+      "englishName": "Global DevTools & Permissive OSS Product Factory",
+      "category": "product",
+      "industry": "Finance, Tax & Trade",
+      "signalTitle": "51bodila/quant-trading-math (★3573)",
+      "signalUrl": "https://github.com/51bodila/quant-trading-math",
+      "monetizationModel": "宽松开源项目中文一键部署脚本 + 商店售卖页 + 实战指南 (¥49-¥199 · $7-$29)",
+      "qaAgent": "claude",
+      "qaScore": 92,
+      "qaVerdict": "PASS",
+      "dateStr": "2026-12-12",
+      "revenueRangeUsd": "$7-$29",
+      "primaryHtml": "./catalog/2026-12-12-squad-devtools-6ac84088/turnkey-storefront.html",
+      "primaryLink": "./catalog/2026-12-12-squad-devtools-6ac84088/turnkey-storefront.html",
+      "files": [
+        {
+          "name": "install-turnkey.sh",
+          "href": "./catalog/2026-12-12-squad-devtools-6ac84088/install-turnkey.sh"
+        },
+        {
+          "name": "turnkey-storefront.html",
+          "href": "./catalog/2026-12-12-squad-devtools-6ac84088/turnkey-storefront.html"
+        },
+        {
+          "name": "PRODUCT_SPEC_AND_LAUNCH.md",
+          "href": "./catalog/2026-12-12-squad-devtools-6ac84088/PRODUCT_SPEC_AND_LAUNCH.md"
+        }
+      ],
+      "checkoutUrl": "https://github.com/luchun19921229/global-revenue-storefront/issues/new?template=purchase-license.yml&title=%5BOrder%5D%20squad-devtools%20%C2%B7%2051bodila%2Fquant-trading-math%20(%E2%98%853573)",
+      "releaseDownloadUrl": "https://github.com/luchun19921229/global-revenue-storefront/releases/download/latest-storefront/squad-devtools-release.tar.gz",
+      "bundleFile": "squad-devtools-release.tar.gz"
+    }
+  ]
+}</script>
+  <script>
+    (function () {
+      "use strict";
+      var cards = Array.from(document.querySelectorAll("#catalogGrid .card"));
+      var filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+      var searchBox = document.getElementById("searchBox");
+      var statusMsg = document.getElementById("statusMsg");
+      var activeFilter = "all";
+
+      function applyFilters() {
+        var q = (searchBox.value || "").trim().toLowerCase();
+        cards.forEach(function (card) {
+          var catOk = activeFilter === "all" || card.dataset.category === activeFilter;
+          var txtOk = !q || card.textContent.toLowerCase().includes(q);
+          card.style.display = catOk && txtOk ? "" : "none";
+        });
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeFilter = btn.dataset.filter || "all";
+          filterButtons.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          applyFilters();
+        });
+      });
+
+      searchBox.addEventListener("input", applyFilters);
+
+      var params = new URLSearchParams(window.location.search);
+      var checkoutOverride = params.get("checkout");
+      if (checkoutOverride && new RegExp("^https://", "i").test(checkoutOverride)) {
+        document.querySelectorAll("[data-squad-checkout]").forEach(function (el) {
+          var a = document.createElement("a");
+          a.className = "btn checkout";
+          a.href = checkoutOverride;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "Purchase License →";
+          el.replaceWith(a);
+        });
+      }
+
+      document.getElementById("copyShare").addEventListener("click", async function () {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          statusMsg.textContent = "Storefront URL copied.";
+        } catch (err) {
+          statusMsg.textContent = "Copy manually from browser address bar.";
+        }
+      });
+
+      document.getElementById("exportCatalog").addEventListener("click", function () {
+        var dataText = document.getElementById("catalog-data").textContent || "{}";
+        var blob = new Blob([dataText], { type: "application/json;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "storefront-catalog.json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        statusMsg.textContent = "Exported storefront-catalog.json.";
+      });
+    })();
+  </script>
+</body>
+</html>

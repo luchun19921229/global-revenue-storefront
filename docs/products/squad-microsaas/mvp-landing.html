@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Composite 发票组件价格工作台</title>
+<style>
+:root{color-scheme:light;--ink:#17243b;--muted:#60708a;--line:#dce4ef;--blue:#245de8;--wash:#f4f7fc;--green:#10784d}*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1040px;margin:32px auto;padding:0 18px}.hero,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 8px 26px #263c5b0a}h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:0 0 10px}h2{font-size:20px;margin:0 0 14px}p{margin:8px 0;color:var(--muted)}a{color:var(--blue);overflow-wrap:anywhere}.tag{display:inline-block;padding:4px 10px;background:#edf3ff;color:#214fbb;border-radius:20px;font-size:13px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}button,select{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:650;cursor:pointer}button.secondary{background:#eaf0f8;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}.currency{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted)}select,input{border:1px solid #cbd6e5;border-radius:7px;padding:8px;font:inherit;color:var(--ink);background:white}select{min-width:132px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted)}td input{width:100%;min-width:90px}td .name{min-width:170px}.remove{padding:7px 10px}.totals{max-width:420px;margin:18px 0 0 auto}.total-line{display:flex;justify-content:space-between;padding:7px 0;color:var(--muted)}.total-line strong{color:var(--ink);font-variant-numeric:tabular-nums}.grand{border-top:1px solid var(--line);margin-top:5px;padding-top:13px;font-size:19px;color:var(--ink)}.grand strong{color:var(--green)}.adjust{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:12px;color:var(--muted)}.adjust input{width:140px;text-align:right}.error{color:#b42318;min-height:1.5em;margin-top:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{background:#f7f9fd;border:1px solid var(--line);border-radius:11px;padding:14px}.card strong{display:block;color:var(--ink);margin-bottom:5px}.price{color:var(--green);font-weight:750}.checklist{padding-left:20px;color:var(--muted)}.checklist li{margin:7px 0}.note{font-size:13px}.source{font-size:14px}
+@media(max-width:600px){main{margin:16px auto}.hero,.panel{padding:18px}.currency{margin-left:0;width:100%}.adjust{justify-content:space-between}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<span class="tag">WooCommerce · 发票组件价格核对</span>
+<h1>让 Composite 组件价格逐行清晰</h1>
+<p>录入订单中的组件名称、数量与单价，核对逐项金额、组件小计、调整额和最终金额；可下载 CSV 或 JSON，便于整理发票资料。</p>
+<p class="source">需求来源（原帖未解决）：<a href="https://wordpress.org/support/topic/composite-product-component-prices-missing-in-version-6-0-1/" target="_blank" rel="noopener noreferrer">PDF Invoices &amp; Packing Slips for WooCommerce：6.0.1 中 Composite 产品组件价格缺失</a></p>
+</header>
+<section class="panel" aria-labelledby="workbench-title">
+<h2 id="workbench-title">组件金额工作台</h2>
+<p>组件行按“数量 × 单价”计算。调整额可用于记录与 Composite 总价之间的差额；正数增加，负数减少。金额按所选币种精确到分。</p>
+<div class="toolbar">
+<button id="sample" class="secondary" type="button">Load Realistic Sample / 加载示例</button>
+<button id="add" type="button">＋ 添加组件行</button>
+<label class="currency" for="currency">显示币种 / Currency
+<select id="currency"><option value="USD">USD ($)</option><option value="CNY">CNY (¥)</option></select></label>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>组件名称 / Component</th><th>数量 / Qty</th><th>单价 / Unit price</th><th>组件金额 / Line total</th><th>操作</th></tr></thead>
+<tbody id="items"></tbody>
+</table>
+</div>
+<div class="adjust"><label for="adjustment">Composite 总价调整额</label><input id="adjustment" type="number" step="0.01" value="0" aria-label="Composite 总价调整额，可正可负"></div>
+<div id="error" class="error" role="status" aria-live="polite"></div>
+<div class="totals" aria-live="polite">
+<div class="total-line"><span>组件小计 / Components subtotal</span><strong id="subtotal">—</strong></div>
+<div class="total-line"><span>调整额 / Adjustment</span><strong id="adjustment-total">—</strong></div>
+<div class="total-line grand"><span>核对总额 / Reconciled total</span><strong id="total">—</strong></div>
+</div>
+<div class="toolbar">
+<button id="csv" class="secondary" type="button">Export CSV</button>
+<button id="json" class="secondary" type="button">Export JSON</button>
+</div>
+<p class="note">示例仅用于演示，不代表真实订单或 WooCommerce 官方数据。本工具用于金额整理，不会连接商店或生成正式税务单据。</p>
+</section>
+<section class="panel">
+<h2>零成本执行清单</h2>
+<ul class="checklist">
+<li>将此单文件提交至 GitHub 仓库，并在仓库设置中启用 GitHub Pages 免费托管。</li>
+<li>无需服务器、付费 API 或广告；页面在浏览器本地计算，导出文件由浏览器生成。</li>
+<li>收费版参考价：$9–$49 / ¥69–¥299。当前页面不含付费解锁或收款功能，不会伪造支付状态。</li>
+</ul>
+<h2>董事长协助步骤（≤10 分钟）</h2>
+<p>将文件放入现有 GitHub 仓库并开启 Pages；若决定销售 Pro 版本，再把真实收款链接绑定到 Pro 入口，并实际测试链接。未设置真实链接前不要展示购买或解锁按钮。</p>
+</section>
+</main>
+<script>
+"use strict";
+const tbody=document.getElementById("items"),currency=document.getElementById("currency"),adjustmentInput=document.getElementById("adjustment"),errorBox=document.getElementById("error");
+const centsFrom=(raw,signed=false)=>{const s=String(raw).trim();if(!s)return 0;const pattern=signed?/^-?\d+(?:\.\d{1,2})?$/:/^\d+(?:\.\d{1,2})?$/;if(!pattern.test(s))throw Error("金额请输入最多两位小数的数字。");const negative=s.startsWith("-"),parts=(negative?s.slice(1):s).split("."),value=Number(parts[0])*100+Number((parts[1]||"").padEnd(2,"0"));if(!Number.isSafeInteger(value))throw Error("金额超出安全计算范围。");return negative?-value:value};
+const money=cents=>new Intl.NumberFormat(undefined,{style:"currency",currency:currency.value,currencyDisplay:"symbol"}).format(cents/100);
+function addRow(name="",qty="1",price=""){const tr=document.createElement("tr");tr.innerHTML='<td><input class="name" aria-label="组件名称" placeholder="例如：组件名称"></td><td><input class="qty" aria-label="数量" type="number" min="0" step="1"></td><td><input class="price" aria-label="单价" inputmode="decimal" type="number" min="0" step="0.01"></td><td class="line">—</td><td><button class="remove secondary" type="button" aria-label="移除此组件">移除</button></td>';tr.querySelector(".name").value=name;tr.querySelector(".qty").value=qty;tr.querySelector(".price").value=price;tr.querySelectorAll("input").forEach(i=>i.addEventListener("input",render));tr.querySelector(".remove").addEventListener("click",()=>{tr.remove();render()});tbody.append(tr);render()}
+function getBreakdown(){let subtotal=0;const rows=[...tbody.rows].map((tr,index)=>{const q=tr.querySelector(".qty").value.trim(),qty=Number(q);if(!/^\d+$/.test(q)||!Number.isSafeInteger(qty))throw Error("数量必须是非负整数。");const unitPriceCents=centsFrom(tr.querySelector(".price").value);const lineTotalCents=unitPriceCents*qty;if(!Number.isSafeInteger(lineTotalCents))throw Error("行金额超出安全计算范围。");subtotal+=lineTotalCents;if(!Number.isSafeInteger(subtotal))throw Error("小计超出安全计算范围。");return{name:tr.querySelector(".name").value.trim()||`组件 ${index+1}`,quantity:qty,unitPriceCents,lineTotalCents}});const adjustmentCents=centsFrom(adjustmentInput.value,true),totalCents=subtotal+adjustmentCents;if(!Number.isSafeInteger(totalCents)||totalCents<0)throw Error("调整后总额不可为负数或超出安全计算范围。");return{rows,subtotalCents,adjustmentCents,totalCents}}
+function render(){try{const b=getBreakdown();[...tbody.rows].forEach((tr,i)=>tr.querySelector(".line").textContent=money(b.rows[i].lineTotalCents));document.getElementById("subtotal").textContent=money(b.subtotalCents);document.getElementById("adjustment-total").textContent=money(b.adjustmentCents);document.getElementById("total").textContent=money(b.totalCents);errorBox.textContent="";document.getElementById("csv").disabled=document.getElementById("json").disabled=false}catch(e){[...tbody.rows].forEach(tr=>tr.querySelector(".line").textContent="—");["subtotal","adjustment-total","total"].forEach(id=>document.getElementById(id).textContent="—");errorBox.textContent=e.message;document.getElementById("csv").disabled=document.getElementById("json").disabled=true}}
+function download(name,type,text){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function csvCell(value){let s=String(value);if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return'"'+s.replaceAll('"','""')+'"'}
+document.getElementById("add").addEventListener("click",()=>addRow());currency.addEventListener("change",render);adjustmentInput.addEventListener("input",render);
+document.getElementById("sample").addEventListener("click",()=>{tbody.replaceChildren();[["Composite kit — frame",1,"120.00"],["Component — sensor",2,"18.50"],["Component — fastener set",1,"6.25"]].forEach(r=>addRow(...r));adjustmentInput.value="-3.25";render()});
+document.getElementById("csv").addEventListener("click",()=>{const b=getBreakdown(),c=currency.value,lines=[["Component","Quantity","Unit price cents","Line total cents","Currency"],...b.rows.map(r=>[r.name,r.quantity,r.unitPriceCents,r.lineTotalCents,c]),["Components subtotal","","",b.subtotalCents,c],["Adjustment","","",b.adjustmentCents,c],["Reconciled total","","",b.totalCents,c]];download("component-breakdown.csv","text/csv;charset=utf-8","\uFEFF"+lines.map(row=>row.map(csvCell).join(",")).join("\r\n"))});
+document.getElementById("json").addEventListener("click",()=>{const b=getBreakdown();download("component-breakdown.json","application/json;charset=utf-8",JSON.stringify({currency:currency.value,source:"https://wordpress.org/support/topic/composite-product-component-prices-missing-in-version-6-0-1/",...b},null,2))});
+addRow("","","");addRow("","","");addRow("","","");
+</script>
+</body>
+</html>

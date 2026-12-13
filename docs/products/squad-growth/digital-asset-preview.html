@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction Market CLOB Quote Planner | 预测市场报价规划器</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#182238;background:#f3f6fb}*{box-sizing:border-box}body{max-width:980px;margin:0 auto;padding:24px}header,.panel{background:#fff;border:1px solid #dce3ee;border-radius:14px;padding:22px;margin:16px 0}h1{font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.2}h2{font-size:1.2rem;margin-top:0}.sub{color:#52627a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{display:block;font-weight:650}input{width:100%;padding:10px;margin-top:5px;border:1px solid #b9c5d6;border-radius:8px;font:inherit}small,.note{color:#58677e}button{background:#185adb;color:#fff;border:0;border-radius:8px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}button:hover{background:#1048b4}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.metric{padding:14px;background:#f2f6ff;border-radius:10px}.metric strong{display:block;font-size:1.2rem}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:right;border-bottom:1px solid #e1e6ef;padding:9px}th:first-child,td:first-child{text-align:left}a{overflow-wrap:anywhere;color:#185adb}.warn{border-left:4px solid #e3a321;padding:10px 14px;background:#fff8e7}
+</style>
+</head>
+<body>
+<header>
+<h1>Prediction Market CLOB Quote Planner<br>预测市场 CLOB 报价规划器</h1>
+<p class="sub">A transparent, educational quote-and-inventory worksheet for binary markets—not an exchange connection, execution tool, or profitability promise. 二元市场做市报价与库存规划示例；不连接交易所、不自动下单，也不保证盈利。</p>
+<p>Demand signal / 需求来源: <a href="https://quant.stackexchange.com/questions/85852/market-making-in-prediction-markets-kalshi-polymarket-what-changes-in-the-clo">Market making in prediction markets (Kalshi/Polymarket): what changes in the CLOB stochastic control problem?</a></p>
+</header>
+<section class="panel">
+<h2>Model inputs / 模型参数</h2>
+<div class="grid">
+<label>Fair probability / 公允概率 (%)<input id="fair" type="number" min="0.01" max="99.99" step="0.1" value="50"></label>
+<label>Half-spread / 半价差 (¢)<input id="spread" type="number" min="0" max="49.99" step="0.1" value="2"></label>
+<label>Inventory skew per contract / 每份库存偏移 (¢)<input id="skew" type="number" min="0" max="20" step="0.1" value="0.2"></label>
+<label>Current signed inventory / 当前有符号库存 (contracts)<input id="inventory" type="number" step="1" value="0"></label>
+<label>Order size / 单笔数量 (contracts)<input id="size" type="number" min="1" step="1" value="10"></label>
+<label>Inventory limit / 库存上限 (contracts)<input id="limit" type="number" min="1" step="1" value="50"></label>
+<label>Fee assumption / 费用假设 (bps of notional)<input id="fee" type="number" min="0" step="0.1" value="0"></label>
+</div>
+<p class="note">Assumption: quoted price = fair probability ± half-spread − inventory × skew; prices are clipped to 0.01–0.99. Fee-adjusted edge is a simplified per-contract estimate; actual venue fees, queue priority, adverse selection, fills, and settlement are not modeled. 参数假设：报价 = 公允概率 ± 半价差 − 库存 × 偏移；价格限制在 0.01–0.99。费用后优势只是简化的单份估算，未模拟实际平台费用、排队优先级、逆向选择、成交或结算。</p>
+</section>
+<section class="panel" aria-live="polite">
+<h2>Live quote snapshot / 实时报价快照</h2>
+<div class="metrics">
+<div class="metric">Bid / 买价<strong id="bid">—</strong></div><div class="metric">Ask / 卖价<strong id="ask">—</strong></div>
+<div class="metric">Bid net edge / 买入费用后优势<strong id="bidEdge">—</strong></div><div class="metric">Ask net edge / 卖出费用后优势<strong id="askEdge">—</strong></div>
+<div class="metric">Inventory status / 库存状态<strong id="status">—</strong></div>
+</div>
+<h2 style="margin-top:22px">Inventory schedule / 库存报价表</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Inventory / 库存</th><th>Bid / 买价</th><th>Ask / 卖价</th><th>Bid net edge / 买入净优势</th><th>Ask net edge / 卖出净优势</th></tr></thead><tbody id="schedule"></tbody></table></div>
+<p id="error" role="status" class="note"></p>
+</section>
+<section class="panel">
+<h2>Zero-cost execution checklist / 零成本执行清单</h2>
+<p>Use this local preview and downloaded CSV as a planning worksheet. Share an educational post linking this calculator; offer the editable template as a free preview and the finished bilingual worksheet as a digital download. Use free Gumroad or 爱发电 listing options; no paid ads, domains, APIs, or servers. Publish only where promotion is allowed.</p>
+<p>将本地预览与 CSV 用作规划表；发布带计算器链接的教育内容，提供可预览的模板及双语数字下载。使用 Gumroad 或爱发电的免费上架选项，不购买广告、域名、API 或服务器；仅在允许推广的平台发布。</p>
+</section>
+<section class="panel">
+<h2>Pricing / 定价</h2>
+<p>Illustrative digital-template listing: <strong>$19 USD / ¥129 CNY</strong>. Position within the stated range of <strong>$9–$39 / ¥49–¥199</strong>. These are separate display prices, not an exchange-rate conversion; actual platform fees and taxes may apply.</p>
+<p>数字模板示例标价：<strong>$19 / ¥129</strong>，处于建议区间 <strong>$9–$39 / ¥49–¥199</strong>。两种币种分别标价，并非汇率换算；平台费用及税费以实际规则为准。</p>
+</section>
+<section class="panel">
+<h2>Chairman assistance (≤15 minutes) / 董事长协助步骤（≤15 分钟）</h2>
+<p>Copy the public post from the distribution pack (3 min), upload this HTML and the downloaded starter CSV to a free storefront (7 min), then publish the listing link on one relevant public channel (5 min). No unsolicited DMs.</p>
+<p>复制分发包中的公开文案（3 分钟），将此 HTML 和下载的 CSV 上架至免费店铺（7 分钟），再在一个相关公开渠道发布商品链接（5 分钟）。不发送未经请求的私信。</p>
+</section>
+<section class="panel">
+<h2>Starter template / 入门模板</h2>
+<p>Download a CSV containing your current assumptions and an inventory quote schedule. 下载包含当前参数与库存报价表的 CSV。</p>
+<button id="download" type="button">Download Starter Template (.csv) / 下载入门模板</button>
+</section>
+<p class="warn">Risk note / 风险提示: A quote model is not a forecast or investment recommendation. Binary contracts can lose value; validate contract rules and fees independently before use. 报价模型不是预测或投资建议。二元合约可能亏损，使用前请自行核验合约规则和费用。</p>
+<script>
+(function(){
+"use strict";
+const ids=["fair","spread","skew","inventory","size","limit","fee"];
+const el=id=>document.getElementById(id);
+function read(){
+ const v={}; for(const id of ids){v[id]=Number(el(id).value);if(!Number.isFinite(v[id]))throw Error("Enter valid numeric values for every field. / 请为所有参数输入有效数字。");}
+ if(v.fair<=0||v.fair>=100||v.spread<0||v.spread>=50||v.skew<0||v.size<1||v.limit<1||v.fee<0)throw Error("Check ranges: probability 0–100, spread below 50¢, and non-negative limits, skew, and fee. / 请检查参数范围。");
+ return v;
+}
+const clamp=x=>Math.min(.99,Math.max(.01,x));
+function quote(v,inv){
+ const fair=v.fair/100, shift=inv*v.skew/100, half=v.spread/100;
+ const bid=clamp(fair-half-shift),ask=clamp(fair+half-shift),feeRate=v.fee/10000;
+ return {bid,ask,bidEdge:(fair-bid)-bid*feeRate,askEdge:(ask-fair)-ask*feeRate};
+}
+const price=x=>(x*100).toFixed(2)+"¢";
+const edge=x=>(x*100).toFixed(2)+"¢";
+function update(){
+ try{
+  const v=read(),q=quote(v,v.inventory);
+  el("error").textContent="";
+  el("bid").textContent=price(q.bid);el("ask").textContent=price(q.ask);
+  el("bidEdge").textContent=edge(q.bidEdge);el("askEdge").textContent=edge(q.askEdge);
+  el("status").textContent=Math.abs(v.inventory)>v.limit?"Over limit / 超出上限":`${v.inventory} / ${v.limit}`;
+  const levels=[-v.limit,Math.max(-v.limit,Math.min(v.limit,v.inventory)),0,v.limit].filter((x,i,a)=>a.indexOf(x)===i).sort((a,b)=>a-b);
+  el("schedule").innerHTML=levels.map(inv=>{const r=quote(v,inv);return `<tr><td>${inv}</td><td>${price(r.bid)}</td><td>${price(r.ask)}</td><td>${edge(r.bidEdge)}</td><td>${edge(r.askEdge)}</td></tr>`}).join("");
+ }catch(e){el("error").textContent=e.message;el("schedule").innerHTML="";["bid","ask","bidEdge","askEdge","status"].forEach(id=>el(id).textContent="—");}
+}
+function csvCell(s){return '"'+String(s).replace(/"/g,'""')+'"';}
+ids.forEach(id=>el(id).addEventListener("input",update));
+el("download").addEventListener("click",function(){
+ try{
+  const v=read(),levels=[-v.limit,Math.max(-v.limit,Math.min(v.limit,v.inventory)),0,v.limit].filter((x,i,a)=>a.indexOf(x)===i).sort((a,b)=>a-b);
+  const rows=[["Prediction market CLOB quote planner / 预测市场 CLOB 报价规划器"],["Fair probability (%)",v.fair],["Half-spread (cents)",v.spread],["Inventory skew (cents/contract)",v.skew],["Current inventory (contracts)",v.inventory],["Order size (contracts)",v.size],["Inventory limit (contracts)",v.limit],["Fee assumption (bps)",v.fee],[],["Inventory","Bid (cents)","Ask (cents)","Bid net edge (cents)","Ask net edge (cents)"]];
+  levels.forEach(inv=>{const r=quote(v,inv);rows.push([inv,(r.bid*100).toFixed(2),(r.ask*100).toFixed(2),(r.bidEdge*100).toFixed(2),(r.askEdge*100).toFixed(2)]);});
+  const blob=new Blob(["\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="prediction-market-clob-starter.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ }catch(e){el("error").textContent=e.message;}
+});
+update();
+})();
+</script>
+</body>
+</html>

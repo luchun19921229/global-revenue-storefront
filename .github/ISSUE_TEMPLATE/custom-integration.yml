@@ -1,0 +1,28 @@
+name: Request Custom B2B Integration / White-Label
+description: Request a custom zero-server compliance checker, merchant calculator, or automated agent workflow ($299+ / ¥1,299+).
+title: "[Custom B2B] "
+labels: ["order", "custom-b2b"]
+body:
+  - type: textarea
+    id: scope
+    attributes:
+      label: Target Workflow & Industry / 目标场景与行业
+      placeholder: Describe the manual workflow, compliance rule, or e-commerce calculation to automate.
+    validations:
+      required: true
+  - type: dropdown
+    id: budget
+    attributes:
+      label: Budget Range / 预算区间
+      options:
+        - "$299-$599 (¥1,999-¥3,999)"
+        - "$600-$1,500 (¥4,000-¥10,000)"
+        - "Monthly Retainer / 长期顾问"
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact Email / WeChat / 联系方式
+    validations:
+      required: true
