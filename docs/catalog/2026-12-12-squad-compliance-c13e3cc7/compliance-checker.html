@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SBS Regulation SBSR Reporting 自查工作台</title>
+<style>
+:root{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#17233b;background:#f4f7fb}*{box-sizing:border-box}body{margin:0}.wrap{max-width:980px;margin:32px auto;padding:24px}.card{background:white;border:1px solid #dce4ef;border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 3px 14px #1e3a5f0b}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}h2{font-size:1.2rem;margin-top:0}.muted{color:#53647c}.notice{border-left:4px solid #e6a32b;padding:10px 14px;background:#fff8e9}.control{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:center;border-top:1px solid #e6ebf2;padding:16px 0}.control:first-of-type{border-top:0}.control p{margin:4px 0;color:#53647c}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.inputs label{font-size:.8rem;color:#53647c}.inputs input,.inputs select,.status{width:100%;padding:9px;border:1px solid #bdc9d8;border-radius:7px;background:white;color:#17233b}.score{font-size:1.25rem;font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:10px}button{border:0;border-radius:8px;padding:11px 16px;background:#1457b8;color:white;font-weight:650;cursor:pointer}button.secondary{background:#e8eef7;color:#17233b}a{overflow-wrap:anywhere;color:#1457b8}.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.tier{border:1px solid #dce4ef;border-radius:10px;padding:14px}.tier strong{display:block;font-size:1.15rem}.small{font-size:.9rem}@media(max-width:620px){.wrap{padding:14px;margin:10px auto}.control{grid-template-columns:1fr}.inputs{grid-template-columns:1fr 1fr}}@media print{body{background:white}.wrap{max-width:none;margin:0;padding:0}.card{box-shadow:none;break-inside:avoid}.actions,.no-print{display:none!important}.inputs input,.inputs select,.status{border:0;padding:2px}.notice{background:white}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<p class="muted">GLOBAL COMPLIANCE · FINANCE, TAX & TRADE</p>
+<h1>SBS Regulation SBSR Reporting 自查与整改工作台</h1>
+<p>以 SEC 公开执法公告列出的报告控制领域为范围，记录内部自查结论、责任人及整改优先级。</p>
+</header>
+<section class="card notice" aria-label="Important limitation"><strong>范围提示：</strong>这是内部准备工具，不是法律意见，也不判断贵司是否违反法规。请由合规与法律团队核实适用范围、义务及结论。评分仅汇总所选控制状态，不代表合规评级或监管风险。</section>
+<section class="card">
+<h2>控制检查 · Weighted control checks</h2>
+<p class="muted">每项权重代表工作台内的相对检查权重。选择“已确认”仅表示团队自评，不构成独立验证。</p>
+<div id="controls">
+<div class="control" data-weight="25"><div><strong>建立、维护并执行 Regulation SBSR 交易报告政策与程序</strong><p>自查是否有合理设计的政策与程序，覆盖适用的交易报告要求。</p><div class="inputs"><label>整改责任人<input aria-label="政策控制责任人" placeholder="姓名 / 团队"></label><label>优先级<select aria-label="政策控制优先级"><option>高</option><option selected>中</option><option>低</option></select></label></div></div><select class="status" aria-label="政策控制状态"><option value="0">待评估</option><option value="1">已确认</option><option value=".5">部分确认</option><option value="0">需整改</option></select></div>
+<div class="control" data-weight="25"><div><strong>价格字段准确性 · Price accuracy</strong><p>检查提交给 SBSDR 的 SBS 交易价格信息准确性控制与证据。</p><div class="inputs"><label>整改责任人<input aria-label="价格控制责任人" placeholder="姓名 / 团队"></label><label>优先级<select aria-label="价格控制优先级"><option>高</option><option selected>中</option><option>低</option></select></label></div></div><select class="status" aria-label="价格控制状态"><option value="0">待评估</option><option value="1">已确认</option><option value=".5">部分确认</option><option value="0">需整改</option></select></div>
+<div class="control" data-weight="25"><div><strong>名义金额字段准确性 · Notional accuracy</strong><p>检查向 SBSDR 报送 SBS 交易名义金额的准确性控制与证据。</p><div class="inputs"><label>整改责任人<input aria-label="名义金额控制责任人" placeholder="姓名 / 团队"></label><label>优先级<select aria-label="名义金额控制优先级"><option>高</option><option selected>中</option><option>低</option></select></label></div></div><select class="status" aria-label="名义金额控制状态"><option value="0">待评估</option><option value="1">已确认</option><option value=".5">部分确认</option><option value="0">需整改</option></select></div>
+<div class="control" data-weight="25"><div><strong>及时更正 · Timely corrections</strong><p>检查发现报告问题后的更正流程、时效监控及留痕。</p><div class="inputs"><label>整改责任人<input aria-label="更正控制责任人" placeholder="姓名 / 团队"></label><label>优先级<select aria-label="更正控制优先级"><option>高</option><option selected>中</option><option>低</option></select></label></div></div><select class="status" aria-label="更正控制状态"><option value="0">待评估</option><option value="1">已确认</option><option value=".5">部分确认</option><option value="0">需整改</option></select></div>
+</div>
+<p class="score" aria-live="polite">自查完成度：<span id="score">0</span>%</p>
+<div class="actions no-print"><button id="download">下载审计报告 · Download .md</button><button class="secondary" onclick="window.print()">打印 / 保存 PDF</button></div>
+</section>
+<section class="card">
+<h2>来源与事实边界</h2>
+<p>SEC 于 2026 年 12 月 1 日宣布对 Morgan Stanley 三家实体就 Regulation SBSR 交易报告要求达成和解；公告称相关问题涉及合理设计的政策与程序、价格及名义金额报告准确性和及时更正。SEC 表示，因合作与补救未处以民事罚款。此案事实不代表其他机构的调查结论或处罚。</p>
+<p><a href="https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations" target="_blank" rel="noopener noreferrer">SEC 原始公告（唯一案例来源）</a></p>
+</section>
+<section class="card">
+<h2>订阅档位参考 · B2B pricing</h2>
+<p>USD 与 CNY 为建议展示价格；实际功能范围、税费与服务条款须在收款页明确。交互自查表可免费使用，不包含法律意见。</p>
+<div class="tiers"><div class="tier"><strong>Starter · $29 / ¥199 月</strong><span>自查表与法规变更简报</span></div><div class="tier"><strong>Pro · $59 / ¥399 月</strong><span>团队协作与整改跟踪</span></div><div class="tier"><strong>Team / White-label · $99 / ¥699 月起</strong><span>团队版或白标交付；范围另行约定</span></div></div>
+</section>
+<section class="card">
+<h2>零成本执行清单</h2><ul><li>将本 HTML 与简报发布到 GitHub Pages 免费静态托管。</li><li>以 Federal Register、FDA、SEC 官方 RSS/公告页作为后续监测来源；人工核实原文与适用范围。</li><li>使用本地浏览器完成自查并下载 Markdown 报告；打印对话框可另存 PDF。</li><li>不购买服务器、域名、广告或付费 API；不自动群发消息。</li></ul>
+<h2>董事长协助步骤（≤10 分钟）</h2><ol><li>在团队已有的收款平台选择一个已开通的订阅档位和实际支付链接/收款码。</li><li>将实际链接添加至发布页面的订阅入口，并用自己的设备验证打开及价格展示。</li><li>将 HTML 与简报发布到现有 GitHub 账号的 GitHub Pages；无需购买域名。若暂无收款链接，先免费发布自查工具，不展示虚构支付入口。</li></ol>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+const rows=Array.from(document.querySelectorAll(".control"));
+const scoreNode=document.getElementById("score");
+function updateScore(){
+ const total=rows.reduce((sum,row)=>sum+Number(row.dataset.weight),0);
+ const points=rows.reduce((sum,row)=>sum+Number(row.dataset.weight)*Number(row.querySelector(".status").value),0);
+ scoreNode.textContent=String(Math.round(total?points/total*100:0));
+}
+rows.forEach(row=>row.querySelector(".status").addEventListener("change",updateScore));
+function report(){
+ const lines=["# Regulation SBSR 交易报告自查记录","",`生成日期：${new Date().toLocaleString()}`,`自查完成度：${scoreNode.textContent}%`,"","> 内部自查记录，不构成法律意见、独立验证或合规评级。请由合规与法律团队核实。",""];
+ rows.forEach(row=>{
+  const title=row.querySelector("strong").textContent;
+  const status=row.querySelector(".status");
+  const owner=row.querySelector("input").value.trim()||"未指定";
+  const priority=row.querySelector("select:not(.status)").value;
+  lines.push(`## ${title}`,`- 状态：${status.options[status.selectedIndex].text}`,`- 权重：${row.dataset.weight}%`,`- 整改责任人：${owner}`,`- 优先级：${priority}`,"");
+ });
+ lines.push("## SEC 来源","https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations","","此工作台依据该公告所列控制领域整理，不判断本机构是否适用或违规。");
+ return lines.join("\n");
+}
+document.getElementById("download").addEventListener("click",function(){
+ const blob=new Blob([report()],{type:"text/markdown;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;link.download="sbs-reporting-audit.md";
+ document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+updateScore();
+})();
+</script>
+</body>
+</html>

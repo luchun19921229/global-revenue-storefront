@@ -1,0 +1,55 @@
+name: Order Commercial License / SKU Bundle
+description: Purchase a commercial license, Pro bundle, or white-label package for any storefront toolkit.
+title: "[Order] "
+labels: ["order", "commercial"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for ordering a zero-server commercial toolkit. Submit this form and we will reply with your invoice/checkout link and full commercial package.
+  - type: dropdown
+    id: sku
+    attributes:
+      label: Product Line / 选购产品线
+      options:
+        - Global Compliance & Cross-Border Sentinel (SEC / FDA / Federal Rules)
+        - Vertical Micro-SaaS & E-Commerce Tools (WooCommerce VAT / B2B Invoicing)
+        - Turnkey OSS Deployment Kits (One-Click Installer + Bilingual Guide)
+        - Quant & Education Digital Research Templates
+        - All-Access Bundle (All Kits)
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: License Tier / 授权档位
+      options:
+        - Starter ($9 / ¥49-¥69)
+        - Pro Commercial ($29-$49 / ¥199-¥299)
+        - Annual Team Subscription ($99/mo or ¥399/yr)
+        - Agency White-Label (¥1,299 / $199)
+    validations:
+      required: true
+  - type: dropdown
+    id: payment
+    attributes:
+      label: Preferred Payment Method / 首选支付方式
+      options:
+        - Alipay / 支付宝
+        - WeChat Pay / 微信支付
+        - PayPal / Stripe (USD)
+        - Corporate Invoice / 对公发票
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Delivery Contact (Email / WeChat / Telegram) / 交付联系方式
+      placeholder: name@company.com or WeChat ID
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Optional Requirements / 备注需求
+      placeholder: Specify which workbench URL or customization you need.

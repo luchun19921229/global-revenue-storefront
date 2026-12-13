@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7×24 全球多行业零成本暴利产品工厂 · CEO Antigravity</title>
+  <style>
+    :root { --bg: #070b14; --card: #0f172a; --border: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --ok: #10b981; --warn: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    .container { max-width: 1360px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 24px; color: #f8fafc; }
+    .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat-pill { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+    .stat-pill strong { color: var(--accent); font-size: 15px; margin-right: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .squad-id { font-size: 12px; color: var(--accent); font-family: ui-monospace, monospace; }
+    .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; font-weight: 600; }
+    .badge.ok { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+    .badge.warn { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+    .badge.idle { background: rgba(148,163,184,0.15); color: #cbd5e1; }
+    .card h3 { margin: 4px 0 8px; font-size: 17px; }
+    .meta { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+    .model { color: #fde68a; font-size: 13px; margin: 0 0 8px; }
+    .metrics { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; background: #0b1324; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #1e293b; }
+    .routing { font-size: 12px; color: #cbd5e1; background: #090e1a; padding: 8px 10px; border-radius: 8px; margin-bottom: 10px; }
+    .hit { font-size: 13px; border-top: 1px dashed var(--border); padding-top: 10px; }
+    .hit.muted { color: var(--muted); }
+    .files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .file-chip { display: inline-block; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-family: ui-monospace, monospace; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #1e293b; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 24px; overflow-x: auto; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    select, input { background: #090e1a; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .checklist li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>7×24 全球多行业零成本暴利产品工厂</h1>
+        <div class="subtitle">CEO: Antigravity · 现金成本红线：¥0 · 最近扫描：2026-12-13T13:14:04.774Z</div>
+      </div>
+      <div class="stats">
+        <div class="stat-pill"><strong>5</strong>全球变现战队</div>
+        <div class="stat-pill"><strong>11/12</strong>活跃数据源</div>
+        <div class="stat-pill"><strong>74</strong>过审 GO 商机</div>
+        <div class="stat-pill"><strong>35</strong>门禁拦截</div>
+        <div class="stat-pill"><strong>0</strong>已过 QA 产品包</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <span class="squad-id">squad-compliance</span>
+          <span class="badge warn">Error: cli_error</span>
+        </div>
+        <h3>全球合规与跨境 B2B 哨兵战队</h3>
+        <p class="meta">覆盖行业：美国重大联邦法规 ($100M+ Significant Rules) · 医疗健康与器械合规 (FDA / ONC) · 金融财税与监管披露 (SEC / Cross-Border)</p>
+        <p class="model">交互式法规自查网页工具 + B2B 变更实时订阅 (¥19.9/首月 · ¥399/年 · ¥1,299 白标 / $29-$99/mo)</p>
+        <div class="metrics">
+          <span>模式: <code>chairman_assist</code></span>
+          <span>董事长: &lt;=10分</span>
+          <span>成本: <strong>¥0</strong></span>
+          <span>毛利: <strong>98%</strong></span>
+          <span>预估: $29-$99</span>
+          <span>profitScore: <strong>76</strong></span>
+        </div>
+        <div class="routing">主力：<code>copilot</code> (coo) | 实际产研：<code>—</code> | 互审 QA：<code>—</code></div>
+        <div class="hit"><strong>过审真实商机 (68/100)：</strong><a href="https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions" target="_blank" rel="noopener">SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions</a></div>
+      </div>
+<div class="card">
+        <div class="card-head">
+          <span class="squad-id">squad-devtools</span>
+          <span class="badge warn">Error: timeout</span>
+        </div>
+        <h3>全球开发者与宽松开源复刻战队</h3>
+        <p class="meta">覆盖行业：MIT / Apache-2.0 热门开源项目一键商业包装 · DevOps / CLI / API 工具链 · AI Agent / MCP 生态与开发者效率</p>
+        <p class="model">宽松开源项目中文一键部署脚本 + 商店售卖页 + 实战指南 (¥49-¥199 · $7-$29)</p>
+        <div class="metrics">
+          <span>模式: <code>open_source_reuse</code></span>
+          <span>董事长: &lt;=10分</span>
+          <span>成本: <strong>¥0</strong></span>
+          <span>毛利: <strong>95%</strong></span>
+          <span>预估: $7-$29</span>
+          <span>profitScore: <strong>65</strong></span>
+        </div>
+        <div class="routing">主力：<code>copilot</code> (cto) | 实际产研：<code>—</code> | 互审 QA：<code>—</code></div>
+        <div class="hit"><strong>过审真实商机 (55/100)：</strong><a href="https://github.com/sai2fast/zword" target="_blank" rel="noopener">sai2fast/zword (★2733)</a></div>
+      </div>
+<div class="card">
+        <div class="card-head">
+          <span class="squad-id">squad-microsaas</span>
+          <span class="badge warn">Error: validation_failed</span>
+        </div>
+        <h3>全球垂直行业微 SaaS 与商家工具战队</h3>
+        <p class="meta">覆盖行业：全球独立站电商 (WooCommerce / Shopify) · B2B 发票税务与物流单据 (VAT / PDF Invoices) · 企业工作流替代与自动化实用工具</p>
+        <p class="model">零服务器单文件可交互 Micro-SaaS 应用 + 即插即用计算模块 ($9-$49 / ¥69-¥299)</p>
+        <div class="metrics">
+          <span>模式: <code>autonomous</code></span>
+          <span>董事长: &lt;=10分</span>
+          <span>成本: <strong>¥0</strong></span>
+          <span>毛利: <strong>97%</strong></span>
+          <span>预估: $9-$49</span>
+          <span>profitScore: <strong>79</strong></span>
+        </div>
+        <div class="routing">主力：<code>copilot</code> (engineer) | 实际产研：<code>opencode</code> | 互审 QA：<code>claude</code></div>
+        <div class="hit"><strong>过审真实商机 (78/100)：</strong><a href="https://wordpress.org/support/topic/fatal-error-generating-an-invoice/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] Fatal Error generating an Invoice</a><div class="files"><a class="file-chip" href="./products/squad-microsaas/mvp-landing.html" target="_blank">mvp-landing.html</a> <a class="file-chip" href="./products/squad-microsaas/merchant-integration.mjs" target="_blank">merchant-integration.mjs</a></div></div>
+      </div>
+<div class="card">
+        <div class="card-head">
+          <span class="squad-id">squad-bounty</span>
+          <span class="badge warn">Error: validation_failed</span>
+        </div>
+        <h3>全球可信开源高额赏金战队 (&gt;=100★)</h3>
+        <p class="meta">覆盖行业：Algora 托管真实美元赏金 (&gt;=100 Stars / &gt;=$50) · 开源核心库修复与测试交付 · 企业级自动化 PR 交付</p>
+        <p class="model">可信高星仓库 Algora 美元赏金 PR 代码实现+单测交付 ($50-$2,340/单，¥0 垫资 100% 毛利)</p>
+        <div class="metrics">
+          <span>模式: <code>chairman_assist</code></span>
+          <span>董事长: &lt;=20分</span>
+          <span>成本: <strong>¥0</strong></span>
+          <span>毛利: <strong>100%</strong></span>
+          <span>预估: $50-$50</span>
+          <span>profitScore: <strong>63</strong></span>
+        </div>
+        <div class="routing">主力：<code>codex</code> (engineer) | 实际产研：<code>opencode</code> | 互审 QA：<code>—</code></div>
+        <div class="hit"><strong>过审真实商机 (64/100)：</strong><a href="https://github.com/coollabsio/coolify/issues/7596" target="_blank" rel="noopener">[Bounty · coollabsio/coolify] [Enhancement]: new deployment page</a><div class="files"><a class="file-chip" href="./products/squad-bounty/PROPOSAL_AND_SOLUTION_PLAN.md" target="_blank">PROPOSAL_AND_SOLUTION_PLAN.md</a></div></div>
+      </div>
+<div class="card">
+        <div class="card-head">
+          <span class="squad-id">squad-growth</span>
+          <span class="badge warn">Error: timeout</span>
+        </div>
+        <h3>全球教育/量化/多语种数字资产战队</h3>
+        <p class="meta">覆盖行业：在线教育与课程平台工具 (Tutor LMS) · 量化金融与风险收益模型 (Quant StackExchange) · 高转化双语 Notion / 交互式模板</p>
+        <p class="model">交互式计算器/模板预览页 + 双语长尾流量导流变现 ($9-$39 / ¥49-¥199)</p>
+        <div class="metrics">
+          <span>模式: <code>autonomous</code></span>
+          <span>董事长: &lt;=15分</span>
+          <span>成本: <strong>¥0</strong></span>
+          <span>毛利: <strong>99%</strong></span>
+          <span>预估: $9-$39</span>
+          <span>profitScore: <strong>64</strong></span>
+        </div>
+        <div class="routing">主力：<code>copilot</code> (copywriter) | 实际产研：<code>—</code> | 互审 QA：<code>—</code></div>
+        <div class="hit"><strong>过审真实商机 (55/100)：</strong><a href="https://news.ycombinator.com/item?id=50867044" target="_blank" rel="noopener">Portable Markdown – A PDF Alternative</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>全球跨行业 GO 级商机雷达（Top 35 · 按 profitScore 降序）</h2>
+      <div class="controls">
+        <label>按战队筛选：
+          <select id="squadFilter">
+            <option value="all">全部 5 个战队</option>
+            <option value="squad-compliance">squad-compliance (全球合规与跨境 B2B 哨兵战队)</option><option value="squad-devtools">squad-devtools (全球开发者与宽松开源复刻战队)</option><option value="squad-microsaas">squad-microsaas (全球垂直行业微 SaaS 与商家工具战队)</option><option value="squad-bounty">squad-bounty (全球可信开源高额赏金战队 (&gt;=100★))</option><option value="squad-growth">squad-growth (全球教育/量化/多语种数字资产战队)</option>
+          </select>
+        </label>
+        <input id="kwFilter" type="search" placeholder="搜索行业或关键词 (bounty / FDA / WooCommerce / MIT)..." style="min-width: 280px;" />
+      </div>
+      <table>
+        <thead>
+          <tr><th>profitScore</th><th>执行方式</th><th>董事长</th><th>现金成本</th><th>毛利%</th><th>预估收入</th><th>目标战队</th><th>全球行业</th><th>真实需求信号与原始链接</th></tr>
+        </thead>
+        <tbody id="radarBody">
+          <tr data-squad="squad-microsaas" data-industry="Global E-Commerce &amp; Retail">
+        <td><strong>82</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Global E-Commerce &amp; Retail</td>
+        <td><a href="https://wordpress.org/support/topic/proportional-shipping-vat-for-mixed-tax-rates-with-fixed-gross-shipping-price/" target="_blank" rel="noopener">[WooCommerce] Proportional shipping VAT for mixed tax rates with fixed gross shipping price</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>79</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/composite-product-component-prices-missing-in-version-6-0-1/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] Composite Product Component Prices Missing in Version 6.0.1</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>79</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/nvoice-numbers-skipped-after-sending-woocommerce-test-emails/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] nvoice numbers skipped after sending WooCommerce test emails</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>79</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/fatal-error-generating-an-invoice/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] Fatal Error generating an Invoice</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>79</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/critical-error-when-completing-order/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] Critical error when completing order</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>79</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/php-fatal-error-uncaught-typeerror-21/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] PHP Fatal Error: Uncaught TypeError</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>79</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/packing-slip-thumb-photo/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] packing slip thumb photo</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>79</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/bug-report-shop-name-html/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] Bug report: shop name html&amp;#8230;</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>79</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/fatal-php-error-line-918/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] Fatal PHP error - Line 918</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>78</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations" target="_blank" rel="noopener">SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violations</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>78</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://www.sec.gov/newsroom/press-releases/2026-117-sec-issues-proposal-restructure-consolidated-audit-trail" target="_blank" rel="noopener">SEC Issues Proposal to Restructure the Consolidated Audit Trail</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>75</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/invoice-img-showing-html-only/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] Invoice img showing html only</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>76</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions" target="_blank" rel="noopener">SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>74</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/invoice-stopped-generating/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] Invoice stopped generating</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>74</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/rupee-symbol-not-loading/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] Rupee Symbol Not Loading</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>74</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://wordpress.org/support/topic/incorrect-font/" target="_blank" rel="noopener">[PDF Invoices &amp; Packing Slips for WooCommerce] incorrect font</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Healthcare &amp; Life Sciences">
+        <td><strong>75</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Healthcare &amp; Life Sciences</td>
+        <td><a href="http://www.fda.gov/news-events/press-announcements/fda-approves-first-plasmid-dna-based-immunotherapy-adults-recurrent-respiratory-papillomatosis" target="_blank" rel="noopener">FDA Approves First Plasmid DNA-based Immunotherapy for Adults with Recurrent Respiratory Papillomatosis</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>74</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel" target="_blank" rel="noopener">SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>74</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets" target="_blank" rel="noopener">SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>74</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american" target="_blank" rel="noopener">SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to Protect American Investors and Markets</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Global E-Commerce &amp; Retail">
+        <td><strong>72</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Global E-Commerce &amp; Retail</td>
+        <td><a href="https://wordpress.org/support/topic/cart-is-not-emptied-after-checkout-when-using-the-classic-checkout/" target="_blank" rel="noopener">[WooCommerce] Cart is not emptied after checkout when using the classic checkout</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Global E-Commerce &amp; Retail">
+        <td><strong>72</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Global E-Commerce &amp; Retail</td>
+        <td><a href="https://wordpress.org/support/topic/woocommerce-checkout-displays-a-different-order-summary-from-the-one-in-the-page/" target="_blank" rel="noopener">[WooCommerce] WooCommerce Checkout displays a different order summary from the one in the page</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>73</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://www.federalregister.gov/documents/2026/12/14/2026-25387/streamlining-mortgage-servicing-for-borrowers-experiencing-payment-difficulties-regulation-x" target="_blank" rel="noopener">Streamlining Mortgage Servicing for Borrowers Experiencing Payment Difficulties; Regulation X</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Regulation &amp; Legal Compliance">
+        <td><strong>73</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Regulation &amp; Legal Compliance</td>
+        <td><a href="https://www.federalregister.gov/documents/2026/12/14/2026-25324/pipeline-safety-amendments-to-liquefied-natural-gas-facilities-extension-of-comment-period" target="_blank" rel="noopener">Pipeline Safety: Amendments to Liquefied Natural Gas Facilities; Extension of Comment Period</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Global E-Commerce &amp; Retail">
+        <td><strong>71</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Global E-Commerce &amp; Retail</td>
+        <td><a href="https://wordpress.org/support/topic/paid-downloadable-pdfs-publicly-accessible-despite-force-downloads-woocommerce/" target="_blank" rel="noopener">[WooCommerce] Paid downloadable PDFs publicly accessible despite Force Downloads – WooCommerce</a></td>
+      </tr>
+<tr data-squad="squad-microsaas" data-industry="Global E-Commerce &amp; Retail">
+        <td><strong>71</strong></td>
+        <td><code>autonomous</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>97%</td>
+        <td>$9-$49</td>
+        <td><code>squad-microsaas</code></td>
+        <td>Global E-Commerce &amp; Retail</td>
+        <td><a href="https://wordpress.org/support/topic/woocommerce-cart-fragments/" target="_blank" rel="noopener">[WooCommerce] WooCommerce cart fragments</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>73</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications" target="_blank" rel="noopener">SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Microcap IPO Applications</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Finance, Tax &amp; Trade">
+        <td><strong>73</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Finance, Tax &amp; Trade</td>
+        <td><a href="https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers" target="_blank" rel="noopener">SEC Publishes Guidance Regarding Proxy Voting Responsibilities for Investment Advisers</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Healthcare &amp; Life Sciences">
+        <td><strong>73</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Healthcare &amp; Life Sciences</td>
+        <td><a href="http://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-limb-girdle-muscular-dystrophy-type-2ir9" target="_blank" rel="noopener">FDA Approves First Treatment for Limb-Girdle Muscular Dystrophy Type 2I/R9</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Healthcare &amp; Life Sciences">
+        <td><strong>73</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Healthcare &amp; Life Sciences</td>
+        <td><a href="http://www.fda.gov/news-events/press-announcements/fda-grants-accelerated-approval-new-treatment-head-and-neck-squamous-cell-carcinoma" target="_blank" rel="noopener">FDA Grants Accelerated Approval to a New Treatment for Head and Neck Squamous Cell Carcinoma</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Healthcare &amp; Life Sciences">
+        <td><strong>73</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Healthcare &amp; Life Sciences</td>
+        <td><a href="http://www.fda.gov/news-events/press-announcements/fda-provides-clarity-support-cell-and-gene-therapy-development-and-quality" target="_blank" rel="noopener">FDA Provides Clarity to Support Cell and Gene Therapy Development and Quality</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Healthcare &amp; Life Sciences">
+        <td><strong>72</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Healthcare &amp; Life Sciences</td>
+        <td><a href="https://www.federalregister.gov/documents/2026/12/11/2026-25282/health-data-technology-and-interoperability-onc-deregulatory-actions-to-unleash-prosperity" target="_blank" rel="noopener">Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity; Correction</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Healthcare &amp; Life Sciences">
+        <td><strong>72</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Healthcare &amp; Life Sciences</td>
+        <td><a href="https://www.federalregister.gov/documents/2026/12/11/2026-25229/use-of-salt-substitutes-to-reduce-the-sodium-content-in-standardized-foods-confirmation-of-effective" target="_blank" rel="noopener">Use of Salt Substitutes To Reduce the Sodium Content in Standardized Foods; Confirmation of Effective Date</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Healthcare &amp; Life Sciences">
+        <td><strong>72</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Healthcare &amp; Life Sciences</td>
+        <td><a href="https://www.federalregister.gov/documents/2026/12/10/2026-25055/work-participation-rate-calculation-changes-recalibration-of-the-caseload-reduction-credit-and" target="_blank" rel="noopener">Work Participation Rate Calculation Changes: Recalibration of the Caseload Reduction Credit and Prohibition of Small Checks in Work Participation Rate Calculation</a></td>
+      </tr>
+<tr data-squad="squad-compliance" data-industry="Regulation &amp; Legal Compliance">
+        <td><strong>72</strong></td>
+        <td><code>chairman_assist</code></td>
+        <td>&lt;=10m</td>
+        <td>¥0</td>
+        <td>98%</td>
+        <td>$29-$99</td>
+        <td><code>squad-compliance</code></td>
+        <td>Regulation &amp; Legal Compliance</td>
+        <td><a href="https://www.federalregister.gov/documents/2026/12/09/2026-24985/promoting-employee-accountability" target="_blank" rel="noopener">Promoting Employee Accountability</a></td>
+      </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>门禁已过滤信号统计（共拦截 35 条低星/无赏金/非宽松许可/纯新闻噪声）</h2>
+      <div class="stats" style="margin-bottom: 14px;">
+        <span class="stat-pill"><code>bounty_missing_or_under_50</code>: <strong>12</strong></span> <span class="stat-pill"><code>pure_news_or_no_wtp</code>: <strong>11</strong></span> <span class="stat-pill"><code>docs_or_notes_not_deployable_software</code>: <strong>5</strong></span> <span class="stat-pill"><code>bounty_repo_untrusted_under_200_stars</code>: <strong>4</strong></span> <span class="stat-pill"><code>bounty_restricted_or_on_hold</code>: <strong>1</strong></span> <span class="stat-pill"><code>risky_or_crypto_token</code>: <strong>1</strong></span> <span class="stat-pill"><code>bounty_already_rewarded</code>: <strong>1</strong></span>
+      </div>
+      <table>
+        <thead><tr><th>拦截原因</th><th>来源</th><th>被过滤信号（Top 10）</th></tr></thead>
+        <tbody><tr>
+        <td><code>bounty_repo_untrusted_under_200_stars</code></td>
+        <td><code>github_bounty</code></td>
+        <td><a href="https://github.com/lablab-ai/community-content/issues/462" target="_blank" rel="noopener">[Bounty · lablab-ai/community-content] Crafting a Comprehensive Tutorial for Vectara Chat</a></td>
+      </tr>
+<tr>
+        <td><code>bounty_restricted_or_on_hold</code></td>
+        <td><code>github_bounty</code></td>
+        <td><a href="https://github.com/BAWES-Universe/workadventure-universe/issues/1" target="_blank" rel="noopener">[Bounty · BAWES-Universe/workadventure-universe] 📱 Epic: BAWES Universe Mobile App (Android + iOS)</a></td>
+      </tr>
+<tr>
+        <td><code>docs_or_notes_not_deployable_software</code></td>
+        <td><code>oss_mit_goldmines</code></td>
+        <td><a href="https://github.com/51bodila/quant-trading-math" target="_blank" rel="noopener">51bodila/quant-trading-math (★3711)</a></td>
+      </tr>
+<tr>
+        <td><code>risky_or_crypto_token</code></td>
+        <td><code>oss_mit_goldmines</code></td>
+        <td><a href="https://github.com/51bodila/all-uncensored-ai" target="_blank" rel="noopener">51bodila/all-uncensored-ai (★6056)</a></td>
+      </tr>
+<tr>
+        <td><code>bounty_repo_untrusted_under_200_stars</code></td>
+        <td><code>github_bounty</code></td>
+        <td><a href="https://github.com/javelin-anticheat/py-workedtask/issues/4" target="_blank" rel="noopener">[Bounty · javelin-anticheat/py-workedtask] [Feature] Add Integrity Verification (Hash of Executable/Script)</a></td>
+      </tr>
+<tr>
+        <td><code>docs_or_notes_not_deployable_software</code></td>
+        <td><code>oss_mit_goldmines</code></td>
+        <td><a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">anomalyco/blood (★1336)</a></td>
+      </tr>
+<tr>
+        <td><code>docs_or_notes_not_deployable_software</code></td>
+        <td><code>oss_mit_goldmines</code></td>
+        <td><a href="https://github.com/liebridunin1973/meshmuse" target="_blank" rel="noopener">liebridunin1973/meshmuse (★1438)</a></td>
+      </tr>
+<tr>
+        <td><code>docs_or_notes_not_deployable_software</code></td>
+        <td><code>oss_mit_goldmines</code></td>
+        <td><a href="https://github.com/warpdotdev/open-factory-spec" target="_blank" rel="noopener">warpdotdev/open-factory-spec (★1167)</a></td>
+      </tr>
+<tr>
+        <td><code>docs_or_notes_not_deployable_software</code></td>
+        <td><code>oss_mit_goldmines</code></td>
+        <td><a href="https://github.com/erkamyaman/sleepytoken" target="_blank" rel="noopener">erkamyaman/sleepytoken (★1137)</a></td>
+      </tr>
+<tr>
+        <td><code>bounty_missing_or_under_50</code></td>
+        <td><code>github_bounty</code></td>
+        <td><a href="https://github.com/buildship-ai/rowy/issues/1531" target="_blank" rel="noopener">[Bounty · buildship-ai/rowy] Animation to search tables gets slower as number of table grows</a></td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>董事长每日 5 分钟高 ROI 拍板清单</h2>
+      <ol class="checklist">
+        <li>直接点击上方战队卡片中的绿色/蓝色产品芯片打开即可用的交互式 HTML 工具与安装包（¥0 托管至 GitHub Pages 即可变现）。</li>
+        <li>优先跟进 <code>squad-bounty</code>（>=100★ 可信开源项目 Algora 现金赏金 $50+）与 <code>squad-compliance</code>（高客单 B2B 订阅）。</li>
+        <li>可在 Antigravity Automations 面板启用 <strong>Global Revenue Squads 7x24</strong> 定时巡航。</li>
+      </ol>
+    </section>
+  </div>
+  <script>
+    const sqEl = document.getElementById("squadFilter");
+    const kwEl = document.getElementById("kwFilter");
+    const rows = Array.from(document.querySelectorAll("#radarBody tr"));
+    function applyFilter() {
+      const sq = sqEl.value;
+      const kw = kwEl.value.trim().toLowerCase();
+      for (const tr of rows) {
+        const matchSq = sq === "all" || tr.dataset.squad === sq;
+        const matchKw = !kw || tr.textContent.toLowerCase().includes(kw);
+        tr.style.display = matchSq && matchKw ? "" : "none";
+      }
+    }
+    sqEl.addEventListener("change", applyFilter);
+    kwEl.addEventListener("input", applyFilter);
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAT 提案合规差距与整改工作台</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17233b;background:#f3f6fb;line-height:1.55}*{box-sizing:border-box}body{margin:0}.wrap{max-width:980px;margin:32px auto;padding:24px}.card{background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 3px 14px #13294b0a}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}h2{font-size:1.25rem}.muted{color:#58677f}.notice{border-left:4px solid #d28a16;background:#fff8e9;padding:14px}.control{display:grid;grid-template-columns:1fr minmax(150px,220px);gap:12px;align-items:center;border-top:1px solid #e8edf4;padding:15px 0}.control:first-of-type{border-top:0}.control label{font-weight:650}.control small{display:block;color:#58677f;font-weight:400}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}input,select{font:inherit;border:1px solid #c8d3e2;border-radius:7px;padding:9px;width:100%;background:#fff}button{font:inherit;border:0;border-radius:8px;padding:11px 16px;background:#1458b0;color:#fff;cursor:pointer;margin:4px 8px 4px 0}button.secondary{background:#34445f}a{overflow-wrap:anywhere;color:#1458b0}.score{font-size:1.35rem;font-weight:750;color:#1458b0}footer{font-size:.9rem;color:#58677f;margin:24px 0}
+@media(max-width:620px){.wrap{padding:14px}.control{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+@media print{body{background:#fff}.wrap{max-width:none;margin:0;padding:0}.card{box-shadow:none;break-inside:avoid}button,.actions{display:none!important}input,select{border:0;border-bottom:1px solid #aaa;border-radius:0;padding:4px 0;appearance:none}.notice{background:#fff}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<p class="muted">交互式法规差距与整改工作台 · CAT 提案评估</p>
+<h1>Consolidated Audit Trail (CAT)<br>合规影响自查与整改记录</h1>
+<p>面向证券交易所、全国性证券协会（SRO）及 broker-dealers 的初步影响梳理。逐项选择状态、填写整改负责人和优先级，生成可留档的审计报告。</p>
+</header>
+<section class="card notice">
+<strong>重要：这是提案，不是已生效的新规则。</strong>
+<p>SEC 于 2026 年 11 月 20 日发布提案，拟撤销 Regulation NMS Rule 613，并拟要求 SRO 与 broker-dealers 向 SEC 或其指定方记录并电子报告基本相同的信息。提案称此举意在将 CAT 纳入 SEC 直接控制并尽量减少运营中断。请以官方材料及后续正式规则为准；本工具不是法律意见，也不替代法律顾问审查。</p>
+<p>官方来源：<a href="https://www.sec.gov/newsroom/press-releases/2026-117-sec-issues-proposal-restructure-consolidated-audit-trail">SEC Issues Proposal to Restructure the Consolidated Audit Trail</a></p>
+</section>
+<section class="card">
+<h2>加权控制检查</h2>
+<p class="muted">状态“已核验”计入对应权重；“待评估”或“存在差距”不计入。权重仅用于内部排序，并非 SEC 评分或合规结论。</p>
+<div id="controls"></div>
+<p class="score" id="score" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>整改记录与行动</h2>
+<p>请为需要跟进的项目填写负责人和优先级；可在审计报告中记录现状、下一步及内部期限。</p>
+<div class="fields">
+<label>总体整改负责人<input id="overallOwner" type="text" maxlength="120" placeholder="例如：合规运营负责人"></label>
+<label>复核日期<input id="reviewDate" type="date"></label>
+</div>
+<label>总体备注<textarea id="notes" rows="3" maxlength="1200" style="width:100%;font:inherit;margin-top:12px;padding:10px;border:1px solid #c8d3e2;border-radius:7px" placeholder="记录提案影响、待确认事项或内部决策"></textarea></label>
+<div class="actions" style="margin-top:14px">
+<button id="download" type="button">下载审计报告（.md）</button>
+<button class="secondary" id="print" type="button">打印 / 另存为 PDF</button>
+</div>
+</section>
+<section class="card">
+<h2>服务方案 / B2B tiers</h2>
+<p><strong>USD：</strong>$29–$99　·　<strong>CNY：</strong>¥199–¥699</p>
+<p>可用于法规变化订阅与团队合规自查工作台。以上为方案价格区间，不代表 SEC 背书；购买前确认服务范围与订阅条件。</p>
+</section>
+<section class="card">
+<h2>零成本执行清单</h2>
+<ul>
+<li>使用本地浏览器打开此 HTML，自查并填写负责人；无需服务器或付费 API。</li>
+<li>通过 SEC 官方页面核对提案原文和后续进展；留存本地 Markdown 报告或打印为 PDF。</li>
+<li>用 GitHub Pages 免费发布静态页面；只发布不含客户敏感信息的通用版本。</li>
+<li>订阅和付费服务仅在人工确认范围后提供；不自动发送营销私信。</li>
+</ul>
+<h2>董事长协助步骤（≤ 10 分钟）</h2>
+<ol>
+<li>约 2 分钟：确认服务内容、价格区间及面向对象。</li>
+<li>约 3 分钟：一次性绑定现有收款码或支付链接，并核实可正常收款。</li>
+<li>约 3 分钟：将此静态页面发布到 GitHub Pages，检查手机端与下载、打印功能。</li>
+<li>约 2 分钟：人工检查 SEC 引用及提案状态表述；仅向主动咨询者回复。</li>
+</ol>
+</section>
+<footer>本工作台仅协助整理提案相关问题，不构成法律、会计或投资建议。不要在共享设备或公开页面填写敏感个人信息。</footer>
+</main>
+<script>
+"use strict";
+const items=[
+ {id:"governance",weight:20,title:"CAT 治理与责任归属",detail:"评估提案所述 CAT 治理及资金模式变化；确认内部治理责任人和需跟踪的决策。"},
+ {id:"rule613",weight:20,title:"Rule 613 变更影响",detail:"梳理拟撤销 Regulation NMS Rule 613 对现有义务映射、政策与流程的潜在影响；提案尚非最终规则。"},
+ {id:"reporting",weight:25,title:"记录与电子报告能力",detail:"盘点 SRO / broker-dealer 当前记录及电子报告的信息、流程与系统；对照提案所述向 SEC 或其指定方报告基本相同信息。"},
+ {id:"continuity",weight:15,title:"运营连续性",detail:"识别可能的迁移或职责变化，并记录如何在规则变化期间维持现行 CAT 相关运营。"},
+ {id:"cost",weight:10,title:"资金与成本治理",detail:"复核 CAT 成本、预算审批和供应方治理；提案背景提及已采取措施使预计年度运营成本减少逾 1 亿美元。"},
+ {id:"pii",weight:10,title:"个人信息处理",detail:"核查 CAT 数据处理和内部隐私控制；SEC 页面称此前已永久取消向 CAT 报告个人身份信息。"}
+];
+const states=[["pending","待评估"],["gap","存在差距"],["verified","已核验"]];
+const root=document.getElementById("controls");
+for(const item of items){
+ const section=document.createElement("div");section.className="control";
+ const text=document.createElement("div");
+ const label=document.createElement("label");label.htmlFor=item.id+"-state";label.textContent=item.title+"（"+item.weight+" 分权重）";
+ const detail=document.createElement("small");detail.textContent=item.detail;text.append(label,detail);
+ const select=document.createElement("select");select.id=item.id+"-state";select.setAttribute("aria-label",item.title+"状态");
+ for(const [value,name] of states){const option=document.createElement("option");option.value=value;option.textContent=name;select.append(option);}
+ section.append(text,select);
+ const fields=document.createElement("div");fields.className="fields";fields.style.gridColumn="1 / -1";
+ const owner=document.createElement("input");owner.id=item.id+"-owner";owner.maxLength=120;owner.placeholder="整改负责人";owner.setAttribute("aria-label",item.title+"整改负责人");
+ const priority=document.createElement("select");priority.id=item.id+"-priority";priority.setAttribute("aria-label",item.title+"优先级");
+ for(const [value,name] of [["未设定","优先级：未设定"],["高","高"],["中","中"],["低","低"]]){const option=document.createElement("option");option.value=value;option.textContent=name;priority.append(option);}
+ fields.append(owner,priority);section.append(fields);root.append(section);
+ select.addEventListener("change",updateScore);
+}
+function updateScore(){
+ const total=items.reduce((sum,item)=>sum+item.weight,0);
+ const verified=items.reduce((sum,item)=>sum+(document.getElementById(item.id+"-state").value==="verified"?item.weight:0),0);
+ document.getElementById("score").textContent="加权已核验："+verified+" / "+total+"（"+Math.round(verified/total*100)+"%）";
+}
+function reportText(){
+ const date=document.getElementById("reviewDate").value||"未填写";
+ const lines=["# CAT 提案合规自查与整改报告","","- 复核日期："+date,"- 总体负责人："+(document.getElementById("overallOwner").value.trim()||"未指定"),"- 加权已核验："+document.getElementById("score").textContent.replace("加权已核验：",""),"","## 控制项"];
+ for(const item of items){
+  const state=document.getElementById(item.id+"-state");
+  const priority=document.getElementById(item.id+"-priority");
+  lines.push("", "### "+item.title+"（权重 "+item.weight+"）", "- 状态："+state.options[state.selectedIndex].text, "- 整改负责人："+(document.getElementById(item.id+"-owner").value.trim()||"未指定"), "- 优先级："+priority.value, "- 说明："+item.detail);
+ }
+ lines.push("","## 总体备注",document.getElementById("notes").value.trim()||"未填写","","## 官方来源","https://www.sec.gov/newsroom/press-releases/2026-117-sec-issues-proposal-restructure-consolidated-audit-trail","","本报告为内部自查记录。SEC 提案并非已生效的新规则；本报告不构成法律意见。");
+ return lines.join("\n");
+}
+document.getElementById("download").addEventListener("click",()=>{
+ const blob=new Blob([reportText()],{type:"text/markdown;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const link=document.createElement("a");
+ link.href=url;link.download="CAT-compliance-audit-report.md";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+});
+document.getElementById("print").addEventListener("click",()=>window.print());
+updateScore();
+</script>
+</body>
+</html>

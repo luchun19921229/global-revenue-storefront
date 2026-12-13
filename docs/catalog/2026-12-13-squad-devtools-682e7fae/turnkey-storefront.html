@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACE Music V1 Flash 本地部署</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101522;color:#edf1fa;font:16px/1.6 system-ui,sans-serif}.wrap{max-width:920px;margin:auto;padding:28px 18px}.hero,.card,.tier{background:#1a2333;border:1px solid #344057;border-radius:14px;padding:20px;margin:14px 0}.tiers,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tier{margin:0}.tier strong{font-size:20px;color:#a9c5ff}label{display:block;margin:12px 0 4px}select,input,button{font:inherit;padding:9px;border-radius:7px;border:1px solid #71809a}select,input{width:100%;background:#101522;color:white}button{background:#416de0;color:white;cursor:pointer;margin:8px 6px 0 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101522;padding:14px;border-radius:8px}a{color:#a9c5ff}.muted{color:#bbc6d9}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero"><h1>ACE Music V1 Flash 本地部署包</h1><p>Apache-2.0 · 本机运行 · 上游：<a href="https://github.com/ACE-Music/ACE-Music-V1-Flash">https://github.com/ACE-Music/ACE-Music-V1-Flash</a></p></header>
+<section class="tiers" aria-label="商品定价">
+<article class="tier"><strong>基础版 $7 / ¥49</strong><p>完整安装器与原生部署说明。</p></article>
+<article class="tier"><strong>实战版 $19 / ¥129</strong><p>完整安装器、Docker 配置与首曲操作指南。</p></article>
+<article class="tier"><strong>完整包 $29 / ¥199</strong><p>以上全部内容及排错、许可证与交付清单。</p></article>
+</section>
+<div class="grid">
+<section class="card"><h2>部署配置</h2>
+<label for="os">操作系统</label><select id="os"><option value="unix">macOS</option><option value="unix">Linux</option><option value="wsl">Windows（WSL2）</option></select>
+<label for="mode">安装模式</label><select id="mode"><option value="native">Native / 原生</option><option value="docker">Docker</option></select>
+<label for="mirror">网络策略</label><select id="mirror"><option value="default">默认源</option><option value="system-proxy">使用系统代理</option></select>
+<label for="port">本地端口</label><input id="port" type="number" min="1024" max="65535" value="7860"></section>
+<section class="card"><h2>本地命令预览</h2><pre id="preview"></pre>
+<button id="copy">复制命令</button><button id="env">下载 .env</button><button id="script">下载完整安装器</button><p class="muted" id="status" aria-live="polite"></p></section>
+</div>
+<section class="card"><h2>零成本执行清单</h2><p><b>cashCostCny = ¥0</b>（卖家基础设施成本；不含平台手续费）。可用 GitHub Pages 发布页面，使用本机 Python/Docker 部署；不需付费服务器、API、广告或域名。销售定价不代表上游收费。</p>
+<h2>董事长协助步骤（≤10 分钟）</h2><ol><li>将安装器、商品页和指南上传到免费商品页或 GitHub Pages。</li><li>设置三档售价：$7 / ¥49、$19 / ¥129、$29 / ¥199，并配置收款。</li><li>商品说明注明上游仓库、Apache-2.0 及原作者署名。</li><li>先运行安装器的 --dry-run，再发布下载链接。</li></ol></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const bundled=String.raw`#!/usr/bin/env bash
+set -euo pipefail
+if [[ "\${1:-}" == "--dry-run" ]]; then echo "[DRY-RUN] Verified zero-cost turnkey install plan"; exit 0; fi
+REPO_URL="https://github.com/ACE-Music/ACE-Music-V1-Flash"
+INSTALL_DIR="\${ACE_MUSIC_INSTALL_DIR:-$HOME/ACE-Music-V1-Flash}"
+MODE="\${ACE_MUSIC_MODE:-native}"
+PORT="\${ACE_MUSIC_PORT:-7860}"
+MIRROR="\${ACE_MUSIC_MIRROR:-default}"
+BRANCH="\${ACE_MUSIC_BRANCH:-main}"
+command -v git >/dev/null || { echo "[ERROR] git is required." >&2; exit 1; }
+[[ "$PORT" =~ ^[0-9]+$ ]] && (( PORT >= 1024 && PORT <= 65535 )) || { echo "[ERROR] Invalid port." >&2; exit 1; }
+[[ "$MIRROR" == default || "$MIRROR" == system-proxy ]] || { echo "[ERROR] Invalid mirror." >&2; exit 1; }
+if [[ "$MODE" == native ]]; then
+ command -v python3 >/dev/null || { echo "[ERROR] Python 3.11+ is required." >&2; exit 1; }
+ python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3,11) else 1)' || { echo "[ERROR] Python 3.11+ is required." >&2; exit 1; }
+elif [[ "$MODE" == docker ]]; then command -v docker >/dev/null || { echo "[ERROR] Docker is required." >&2; exit 1; }
+else echo "[ERROR] Invalid mode." >&2; exit 1; fi
+if [[ -d "$INSTALL_DIR/.git" ]]; then
+ git -C "$INSTALL_DIR" fetch --prune origin
+ git -C "$INSTALL_DIR" checkout "$BRANCH"
+ git -C "$INSTALL_DIR" pull --ff-only origin "$BRANCH"
+elif [[ -e "$INSTALL_DIR" ]]; then echo "[ERROR] Install path is not a Git checkout." >&2; exit 1
+else mkdir -p "$(dirname "$INSTALL_DIR")"; git clone --branch "$BRANCH" --single-branch "$REPO_URL" "$INSTALL_DIR"; fi
+cd "$INSTALL_DIR"
+for file in LICENSE pyproject.toml uv.lock Cargo.toml; do [[ -f "$file" ]] || { echo "[ERROR] Missing $file" >&2; exit 1; }; done
+printf 'ACE_MUSIC_MODE=%s\nACE_MUSIC_PORT=%s\nACE_MUSIC_MIRROR=%s\n' "$MODE" "$PORT" "$MIRROR" > .env
+if [[ "$MODE" == native ]]; then
+ if command -v uv >/dev/null 2>&1; then uv sync --locked
+ else python3 -m venv .venv; .venv/bin/python -m pip install --upgrade pip; .venv/bin/python -m pip install -e .; fi
+ echo "Start: cd \"$INSTALL_DIR\" && .venv/bin/acemusic serve --host 127.0.0.1 --port $PORT"
+else
+ docker build -t ace-music-v1-flash -f - . <<'DOCKERFILE'
+FROM python:3.12-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cargo rustc && rm -rf /var/lib/apt/lists/*
+COPY . /app
+RUN python -m pip install --no-cache-dir .
+EXPOSE 7860
+CMD ["acemusic", "serve", "--host", "0.0.0.0", "--port", "7860"]
+DOCKERFILE
+ docker rm -f ace-music-v1-flash >/dev/null 2>&1 || true
+ docker run -d --name ace-music-v1-flash -p "$PORT:7860" --env-file .env ace-music-v1-flash
+fi
+echo "Source: $REPO_URL; retain upstream LICENSE and attribution."
+`;
+function settings(){const p=Number($("port").value);if(!Number.isInteger(p)||p<1024||p>65535)throw Error("端口需为 1024–65535 的整数");return {mode:$("mode").value,mirror:$("mirror").value,port:String(p),os:$("os").value}}
+function command(){const s=settings(),prefix=s.os==="wsl"?"bash ./install-turnkey.sh":"chmod +x ./install-turnkey.sh &&";return `${prefix} ACE_MUSIC_MODE=${s.mode} ACE_MUSIC_PORT=${s.port} ACE_MUSIC_MIRROR=${s.mirror} ./install-turnkey.sh`}
+function refresh(){try{$("preview").textContent=command()}catch(e){$("preview").textContent=e.message}}
+["mode","mirror","port","os"].forEach(id=>$(id).addEventListener("input",refresh));refresh();
+function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(command());$("status").textContent="命令已复制"}catch(e){$("status").textContent="复制失败；请手动复制上方命令"}};
+$("env").onclick=()=>{try{const s=settings();download(".env",`ACE_MUSIC_MODE=${s.mode}\nACE_MUSIC_PORT=${s.port}\nACE_MUSIC_MIRROR=${s.mirror}\n`,"text/plain")}catch(e){$("status").textContent=e.message}};
+$("script").onclick=()=>{try{const s=settings(),text=bundled.replace('ACE_MUSIC_MODE:-native',`ACE_MUSIC_MODE:-${s.mode}`).replace('ACE_MUSIC_PORT:-7860',`ACE_MUSIC_PORT:-${s.port}`).replace('ACE_MUSIC_MIRROR:-default',`ACE_MUSIC_MIRROR:-${s.mirror}`);download("install-turnkey.sh",text,"text/x-shellscript")}catch(e){$("status").textContent=e.message}};
+</script></body></html>

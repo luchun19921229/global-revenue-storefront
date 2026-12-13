@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice Sequence Check | Merchant Workbench</title>
+<style>
+:root{font:16px/1.5 system-ui,-apple-system,sans-serif;color:#17233b;background:#f4f7fb}*{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:32px auto;padding:24px}header,.panel{background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:22px;margin-bottom:18px}h1,h2{line-height:1.2;margin-top:0}h1{font-size:clamp(1.7rem,4vw,2.4rem)}h2{font-size:1.2rem}.muted{color:#58677e}.source{overflow-wrap:anywhere}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{display:grid;gap:5px}input,select,button{font:inherit;border:1px solid #bac7d8;border-radius:8px;padding:9px 11px}input[type=checkbox]{width:18px;height:18px}button{background:#163d76;color:#fff;border:0;cursor:pointer;font-weight:650}button.secondary{background:#e8eef7;color:#17233b}button.remove{background:#9e2635;padding:7px 10px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:790px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #e3e9f1}th{font-size:.88rem;color:#42516a}td input[type=text],td input[type=number]{width:100%}.check{display:flex;align-items:center;gap:6px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.card{padding:14px;background:#f1f5fb;border-radius:10px}.card strong{display:block;font-size:1.45rem}.notice{padding:12px;border-left:4px solid #e0a126;background:#fff8e8}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}a{color:#1556a0}code{background:#edf1f7;padding:2px 5px;border-radius:4px}ol,ul{padding-left:22px}@media(max-width:600px){main{margin:10px auto;padding:12px}header,.panel{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Invoice Sequence Check</h1>
+<p>Record invoice-number events around WooCommerce test emails. See test-assigned numbers, duplicates, sequence gaps and the next candidate number. This offline workbench does not change WooCommerce or repair a plugin.</p>
+<p class="source"><strong>Reported issue:</strong> test emails were associated with invoice numbers 115–117 and order ID #0. <a href="https://wordpress.org/support/topic/nvoice-numbers-skipped-after-sending-woocommerce-test-emails/" target="_blank" rel="noopener noreferrer">Read the original support thread</a>.</p>
+<p><strong>Pricing:</strong> Free workbench: $0 / ¥0. Pro add-on: $19 / ¥129, one-time price; checkout is not connected here and this page does not accept payment.</p>
+</header>
+
+<section class="panel">
+<h2>1. Set the last confirmed invoice number</h2>
+<div class="controls">
+<label class="field" for="lastIssued">Last confirmed number
+<input id="lastIssued" type="number" min="0" step="1" value="114"></label>
+<button id="addRow" type="button">Add event row</button>
+<button id="sample" type="button" class="secondary">Load Realistic Sample</button>
+</div>
+<p class="muted">Add one row per observed email/document event. Leave invoice number blank when none was assigned. Rows stay in this browser tab; nothing is uploaded.</p>
+</section>
+
+<section class="panel">
+<h2>2. Log observed events</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Time / note</th><th>Email notification</th><th>Test?</th><th>Order ID</th><th>Invoice #</th><th>PDF attached?</th><th>Remove</th></tr></thead>
+<tbody id="events"></tbody>
+</table></div>
+</section>
+
+<section class="panel" aria-live="polite">
+<h2>3. Sequence breakdown</h2>
+<div id="error" class="notice" hidden></div>
+<div class="cards" id="results"></div>
+<p id="gapDetails" class="muted"></p>
+<p class="notice">The next candidate is arithmetic only. Confirm the next number and numbering settings in your store/plugin before issuing documents; do not renumber issued invoices based only on this report.</p>
+<div class="actions">
+<button id="csv" type="button" class="secondary">Export CSV</button>
+<button id="json" type="button" class="secondary">Export JSON</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>零成本执行清单</h2>
+<ul>
+<li>在原始邮件日志和插件发票追踪中核对订单 ID、时间、发票号及附件状态，再录入本地表格。</li>
+<li>保留导出的 CSV/JSON 与原始记录；先确认店铺备份和编号设置，再决定后续操作。</li>
+<li>本工具仅做序号核对，不上传数据、不连接 WooCommerce，也不提供法律或税务结论。</li>
+</ul>
+<h2>董事长协助步骤（≤10 分钟）</h2>
+<ol>
+<li>将此单文件提交到 GitHub 仓库，并在仓库设置中启用 GitHub Pages（约 3 分钟）。</li>
+<li>打开发布页面，加载样例并检查 CSV/JSON 导出（约 2 分钟）。</li>
+<li>如需收费，先创建真实收款链接再发布；当前 Pro 价格仅供展示，本页没有支付或虚假解锁功能（约 5 分钟人工配置，尚未接入）。</li>
+</ol>
+</section>
+</main>
+<script>
+"use strict";
+const body=document.getElementById("events");
+const $=id=>document.getElementById(id);
+function addRow(data={}){
+ const tr=document.createElement("tr");
+ tr.innerHTML='<td><input type="text" aria-label="Time or note" placeholder="e.g. Nov 19 08:51:30"></td><td><select aria-label="Email notification"><option>Customer Completed Order</option><option>Customer Completed Renewal Order</option><option>Admin Email</option><option>Other</option></select></td><td><label class="check"><input type="checkbox" aria-label="Test email">Yes</label></td><td><input type="text" aria-label="Order ID" placeholder="e.g. 123"></td><td><input type="number" min="1" step="1" aria-label="Invoice number"></td><td><label class="check"><input type="checkbox" aria-label="PDF attached">Yes</label></td><td><button type="button" class="remove">Remove</button></td>';
+ const inputs=tr.querySelectorAll("input");
+ inputs[0].value=data.time||"";
+ tr.querySelector("select").value=data.notification||"Customer Completed Order";
+ inputs[1].checked=!!data.test;
+ inputs[2].value=data.orderId||"";
+ inputs[3].value=data.invoiceNumber??"";
+ inputs[4].checked=!!data.attachmentIncluded;
+ tr.querySelector(".remove").addEventListener("click",()=>{tr.remove();calculate()});
+ tr.addEventListener("input",calculate);tr.addEventListener("change",calculate);
+ body.appendChild(tr);calculate();
+}
+function readEvents(){return [...body.rows].map(tr=>{const i=tr.querySelectorAll("input");return{time:i[0].value.trim(),notification:tr.querySelector("select").value,test:i[1].checked,orderId:i[2].value.trim(),invoiceNumber:i[3].value===""?null:Number(i[3].value),attachmentIncluded:i[4].checked}})}
+function audit(lastIssued,events){
+ if(!Number.isSafeInteger(lastIssued)||lastIssued<0)throw Error("Enter a non-negative whole-number baseline.");
+ const numbered=events.filter(e=>e.invoiceNumber!==null);
+ for(const e of numbered)if(!Number.isSafeInteger(e.invoiceNumber)||e.invoiceNumber<1)throw Error("Invoice numbers must be positive whole numbers.");
+ const counts=new Map();for(const e of numbered)counts.set(e.invoiceNumber,(counts.get(e.invoiceNumber)||0)+1);
+ const uniqueAbove=[...counts.keys()].filter(n=>n>lastIssued).sort((a,b)=>a-b);
+ const highest=Math.max(lastIssued,...uniqueAbove);let cursor=lastIssued+1;const gaps=[];
+ for(const n of uniqueAbove){if(n>cursor)gaps.push({from:cursor,to:n-1});cursor=Math.max(cursor,n+1)}
+ if(highest>=cursor)gaps.push({from:cursor,to:highest});
+ const missing=gaps.reduce((sum,g)=>sum+g.to-g.from+1,0);
+ return{lastIssued,eventCount:events.length,numberedEventCount:numbered.length,uniqueAssignedCount:counts.size,duplicateAssignments:[...counts.values()].reduce((s,n)=>s+n-1,0),testAssignedNumbers:numbered.filter(e=>e.test).length,unknownTestNoAttachment:numbered.filter(e=>e.test&&e.orderId==="0"&&!e.attachmentIncluded).length,withoutNumber:events.length-numbered.length,atOrBeforeBaseline:numbered.filter(e=>e.invoiceNumber<=lastIssued).length,highest,nextCandidate:highest<Number.MAX_SAFE_INTEGER?highest+1:null,missingCount:missing,gaps};
+}
+function calculate(){
+ try{
+  const a=audit(Number($("lastIssued").value),readEvents());$("error").hidden=true;
+  const items=[["Rows logged",a.eventCount],["Rows with invoice number",a.numberedEventCount],["Unique numbers assigned",a.uniqueAssignedCount],["Numbers assigned to test emails",a.testAssignedNumbers],["Test rows: order #0, no PDF",a.unknownTestNoAttachment],["Missing numbers after baseline",a.missingCount],["Duplicate assignments",a.duplicateAssignments],["Next candidate",a.nextCandidate??"At numeric limit"]];
+  $("results").replaceChildren(...items.map(([label,value])=>{const d=document.createElement("div");d.className="card";const s=document.createElement("strong");s.textContent=String(value);const t=document.createElement("span");t.textContent=label;d.append(s,t);return d}));
+  $("gapDetails").textContent=a.gaps.length?"Missing ranges: "+a.gaps.map(g=>g.from===g.to?String(g.from):`${g.from}–${g.to}`).join(", "):"No missing numbers detected above the baseline.";
+ }catch(err){$("error").hidden=false;$("error").textContent=err.message;$("results").replaceChildren();$("gapDetails").textContent=""}
+}
+function download(name,type,text){const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function currentAudit(){const a=audit(Number($("lastIssued").value),readEvents());return{generatedAt:new Date().toISOString(),...a,events:readEvents()}}
+$("addRow").addEventListener("click",()=>addRow());
+$("sample").addEventListener("click",()=>{body.replaceChildren();addRow({time:"Nov 19 08:51:30",notification:"Customer Completed Order",test:true,orderId:"0",invoiceNumber:115});addRow({time:"Nov 19 08:52:04",notification:"Customer Completed Renewal Order",test:true,orderId:"0",invoiceNumber:116});addRow({time:"Nov 19 09:49:58",notification:"Customer Completed Renewal Order",test:true,orderId:"0",invoiceNumber:117})});
+$("lastIssued").addEventListener("input",calculate);
+$("csv").addEventListener("click",()=>{try{const report=currentAudit();const cols=["time","notification","test","orderId","invoiceNumber","attachmentIncluded"];const safe=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replaceAll('"','""')+'"'};const lines=[cols.join(","),...report.events.map(e=>cols.map(k=>safe(e[k])).join(","))];download("invoice-sequence-events.csv","text/csv;charset=utf-8",lines.join("\r\n"))}catch(e){$("error").hidden=false;$("error").textContent=e.message}});
+$("json").addEventListener("click",()=>{try{download("invoice-sequence-audit.json","application/json",JSON.stringify(currentAudit(),null,2))}catch(e){$("error").hidden=false;$("error").textContent=e.message}});
+addRow();
+</script>
+</body>
+</html>

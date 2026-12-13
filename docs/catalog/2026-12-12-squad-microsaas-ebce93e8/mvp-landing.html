@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixed-Gross Shipping VAT Workbench</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#172033;background:#f4f7fb}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1080px;margin:auto;padding:28px 18px 56px}header,.panel,.card{background:#fff;border:1px solid #dce3ee;border-radius:14px;padding:20px;margin:0 0 16px}h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:.2em 0}h2{font-size:1.2rem;margin:0 0 12px}p{margin:.5em 0;color:#46536a}.intro{max-width:780px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}label{font-weight:650;font-size:.92rem}input,select,button{font:inherit;border:1px solid #bcc8d8;border-radius:8px;padding:9px;background:#fff;color:inherit}button{cursor:pointer;font-weight:650}button:hover{background:#eef4ff}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.primary{background:#1849a9;color:#fff;border-color:#1849a9}.primary:hover{background:#123a87}.danger{color:#a32626}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #e4e9f1}th{font-size:.85rem;color:#53617a}td input{width:100%;min-width:80px}.result{font-variant-numeric:tabular-nums}.notice{padding:10px 12px;border-left:4px solid #e3a728;background:#fff9e8;border-radius:5px}.muted{font-size:.9rem;color:#5a667a}.price{font-size:1.35rem;font-weight:750;color:#173c83}.error{color:#a32626;min-height:1.4em}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{margin:0}.source{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<p><strong>Merchant workbench · 商家计算台</strong></p>
+<h1>Fixed-gross shipping VAT allocation</h1>
+<p class="intro">Preview how a VAT-inclusive fixed shipping charge can be split across the tax rates represented in a cart. Enter each item’s tax-inclusive value and rate; the allocation weights can use net or gross product value. This is a calculation aid, not a statement of tax treatment or a substitute for checking your local requirements and WooCommerce configuration.</p>
+<p class="source"><strong>Real merchant request:</strong> <a href="https://wordpress.org/support/topic/proportional-shipping-vat-for-mixed-tax-rates-with-fixed-gross-shipping-price/" target="_blank" rel="noopener noreferrer">WooCommerce: Proportional shipping VAT for mixed tax rates with fixed gross shipping price</a></p>
+</header>
+
+<section class="panel">
+<h2>Order inputs · 订单输入</h2>
+<div class="grid">
+<div class="field"><label for="shipping">Fixed shipping price, tax-inclusive</label><input id="shipping" type="number" min="0" step="0.01" value="9.99"></div>
+<div class="field"><label for="currency">Currency · 货币</label><select id="currency"><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="CNY">CNY (¥)</option></select></div>
+<div class="field"><label for="basis">Allocation weight · 分摊权重</label><select id="basis"><option value="net">Net product value · 未税商品金额</option><option value="gross">Gross product value · 含税商品金额</option></select></div>
+</div>
+<p class="muted">Each item price is tax-inclusive. Shipping gross is allocated by the selected product-value basis; shipping net is derived per tax rate and VAT is the difference. Rounding is to the selected currency’s minor unit (two decimals here).</p>
+<div class="tablewrap">
+<table><thead><tr><th>Item / 税率组名称</th><th>Qty / 数量</th><th>Unit gross / 含税单价</th><th>VAT rate % / 税率</th><th></th></tr></thead><tbody id="items"></tbody></table>
+</div>
+<div class="actions"><button id="add">Add item row · 添加商品</button><button id="sample">Load Realistic Sample · 加载示例</button><button class="primary" id="calculate">Calculate · 计算</button></div>
+<div id="error" class="error" role="alert"></div>
+</section>
+
+<section class="panel" aria-live="polite">
+<h2>Shipping VAT breakdown · 运费税额拆分</h2>
+<div id="summary" class="result muted">Add cart items and calculate to see the breakdown.</div>
+<div class="tablewrap"><table><thead><tr><th>Tax rate</th><th>Product gross</th><th>Shipping gross</th><th>Shipping net</th><th>Shipping VAT</th></tr></thead><tbody id="breakdown"></tbody></table></div>
+<div class="actions"><button id="csv">Export CSV · 导出 CSV</button><button id="json">Export JSON · 导出 JSON</button></div>
+</section>
+
+<section class="panel">
+<h2>零成本执行清单</h2>
+<p>① Save this standalone HTML file and open it locally; calculations and exports run in your browser. ② For free hosting, put the file in a GitHub repository and enable GitHub Pages. ③ Compare the displayed arithmetic with your configured store and invoice workflow before relying on it. No server, paid API, or analytics is required.</p>
+<h2>董事长协助步骤（≤10 分钟）</h2>
+<p>Use an existing GitHub account/repository: upload this file (about 2 minutes), enable Pages in repository settings (about 3 minutes), and open the published page to check it (about 2 minutes). If a real payment-provider checkout URL already exists, add it through your own hosted sales page; this calculator does not collect payment or pretend to unlock a paid feature.</p>
+<div class="cards">
+<div class="card"><strong>计算器 · Calculator</strong><p class="price">Free · 免费</p><p>Standalone browser workbench and exports.</p></div>
+<div class="card"><strong>Drop-in module · 即插即用模块</strong><p class="price">$9 / ¥69</p><p>Indicative USD/CNY offer price for the reusable module.</p></div>
+<div class="card"><strong>Commercial/team use · 商业/团队方案</strong><p class="price">$49 / ¥299</p><p>Indicative USD/CNY offer price. This page does not process orders.</p></div>
+</div>
+<p class="muted">The upstream post describes a Finnish store using 13.5% and 25.5% product VAT rates and a €9.99 fixed gross shipping objective. The loaded cart values below are illustrative inputs, not additional facts from that post.</p>
+</section>
+</main>
+<script>
+"use strict";
+const body=document.getElementById("items"),errorBox=document.getElementById("error");
+const fields=(value)=>{const tr=document.createElement("tr");tr.innerHTML='<td><input aria-label="Item or rate group name" value="'+String(value.name||"Item").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+'"></td><td><input aria-label="Quantity" type="number" min="0.000001" step="any" value="'+value.qty+'"></td><td><input aria-label="Tax-inclusive unit price" type="number" min="0" step="0.01" value="'+value.price+'"></td><td><input aria-label="VAT rate percent" type="number" min="0" step="any" value="'+value.rate+'"></td><td><button class="danger remove" type="button" aria-label="Remove item">Remove</button></td>';tr.querySelector(".remove").addEventListener("click",()=>{tr.remove();calculate()});return tr};
+function addRow(v={name:"Item",qty:1,price:0,rate:0}){body.append(fields(v))}
+function cents(v){const n=Number(v);if(!Number.isFinite(n)||n<0)throw Error("Prices and rates must be valid non-negative numbers.");return Math.round(n*100+1e-8)}
+function calculateData(){
+ const shipping=cents(document.getElementById("shipping").value),groups=new Map();
+ for(const tr of body.rows){const inputs=tr.querySelectorAll("input"),name=inputs[0].value.trim()||"Item",qty=Number(inputs[1].value),unit=cents(inputs[2].value),rate=Number(inputs[3].value);
+  if(!Number.isFinite(qty)||qty<=0||!Number.isFinite(rate)||rate<0)throw Error("Enter a positive quantity and a valid non-negative VAT rate for every row.");
+  const gross=Math.round(unit*qty+1e-8),net=Math.round(gross/(1+rate/100)+1e-8),key=String(rate);
+  if(!groups.has(key))groups.set(key,{taxRate:rate,productGross:0,productNet:0,weight:0,raw:0,shippingGross:0});
+  const g=groups.get(key);g.productGross+=gross;g.productNet+=net;
+ }
+ if(!groups.size)throw Error("Add at least one product row.");
+ const list=[...groups.values()],basis=document.getElementById("basis").value;
+ list.forEach(g=>g.weight=basis==="net"?g.productNet:g.productGross);
+ const totalWeight=list.reduce((s,g)=>s+g.weight,0);if(totalWeight<=0)throw Error("Product values must have a positive total for proportional allocation.");
+ let assigned=0;list.forEach(g=>{g.raw=shipping*g.weight/totalWeight;g.shippingGross=Math.floor(g.raw);assigned+=g.shippingGross});
+ list.slice().sort((a,b)=>(b.raw-Math.floor(b.raw))-(a.raw-Math.floor(a.raw))).slice(0,shipping-assigned).forEach(g=>g.shippingGross++);
+ list.forEach(g=>{g.shippingNet=Math.round(g.shippingGross/(1+g.taxRate/100));g.shippingVat=g.shippingGross-g.shippingNet});
+ const net=list.reduce((s,g)=>s+g.shippingNet,0),vat=list.reduce((s,g)=>s+g.shippingVat,0);
+ return{currency:document.getElementById("currency").value,allocationBasis:basis,shippingGross:shipping,shippingNet:net,shippingVat:vat,buckets:list};
+}
+function money(n){return new Intl.NumberFormat(undefined,{style:"currency",currency:document.getElementById("currency").value}).format(n/100)}
+function calculate(){
+ try{const d=calculateData();errorBox.textContent="";
+ document.getElementById("summary").textContent=`Shipping gross ${money(d.shippingGross)} = net ${money(d.shippingNet)} + VAT ${money(d.shippingVat)} · weights: ${d.allocationBasis}`;
+ const out=document.getElementById("breakdown");out.replaceChildren();
+ d.buckets.forEach(g=>{const tr=document.createElement("tr");[g.taxRate+"%",money(g.productGross),money(g.shippingGross),money(g.shippingNet),money(g.shippingVat)].forEach(text=>{const td=document.createElement("td");td.textContent=text;tr.append(td)});out.append(tr)});
+ return d;
+ }catch(e){errorBox.textContent=e.message;document.getElementById("summary").textContent="Correct the inputs to calculate.";document.getElementById("breakdown").replaceChildren();return null}
+}
+function download(data,type,ext){
+ const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="shipping-vat-breakdown."+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+document.getElementById("add").addEventListener("click",()=>addRow());
+document.getElementById("sample").addEventListener("click",()=>{body.replaceChildren();addRow({name:"Food supplements",qty:1,price:113.50,rate:13.5});addRow({name:"Accessories and apparel",qty:1,price:125.50,rate:25.5});document.getElementById("shipping").value="9.99";document.getElementById("currency").value="EUR";document.getElementById("basis").value="net";calculate()});
+document.getElementById("calculate").addEventListener("click",calculate);
+document.getElementById("csv").addEventListener("click",()=>{const d=calculate();if(!d)return;const rows=[["currency","tax_rate_percent","product_gross","shipping_gross","shipping_net","shipping_vat"],...d.buckets.map(g=>[d.currency,g.taxRate,(g.productGross/100).toFixed(2),(g.shippingGross/100).toFixed(2),(g.shippingNet/100).toFixed(2),(g.shippingVat/100).toFixed(2)])];download(rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\r\n"),"text/csv;charset=utf-8","csv")});
+document.getElementById("json").addEventListener("click",()=>{const d=calculate();if(d)download(JSON.stringify({...d,shippingGross:d.shippingGross/100,shippingNet:d.shippingNet/100,shippingVat:d.shippingVat/100,buckets:d.buckets.map(g=>({...g,productGross:g.productGross/100,productNet:g.productNet/100,shippingGross:g.shippingGross/100,shippingNet:g.shippingNet/100,shippingVat:g.shippingVat/100,weight:g.weight/100}))},null,2),"application/json","json")});
+addRow();calculate();
+</script>
+</body>
+</html>

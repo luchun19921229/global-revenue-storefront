@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>simbox 一键部署配置器</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#10131a;color:#eef2fa}body{max-width:850px;margin:32px auto;padding:0 18px}main{background:#191f2b;border:1px solid #30394a;border-radius:16px;padding:24px}h1{line-height:1.2}a{color:#8cb8ff}label{display:block;margin:14px 0 4px}select,input,button{font:inherit;border-radius:8px;padding:9px;background:#111722;color:inherit;border:1px solid #47546b}button{cursor:pointer;background:#294e8a;margin:8px 6px 8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1118;padding:14px;border-radius:8px}article{border-top:1px solid #394255;padding-top:12px}.note{color:#c6cedb}
+</style>
+</head>
+<body><main>
+<h1>simbox 本地部署配置器</h1>
+<p>配置并预览在本地运行随包提供的 <code>./install-turnkey.sh</code> 命令。上游项目：<a href="https://github.com/anshpay/simbox">https://github.com/anshpay/simbox</a>。上游面向 Linux；请遵守其 LICENSE、署名要求及 Apple 相关条款。</p>
+<article><h2>商品价格</h2><p>入门指南：$7 / ¥49　·　实战部署包：$19 / ¥129　·　完整指南包：$29 / ¥199</p><p><strong>cashCostCny = ¥0</strong>（卖家基础设施成本；不含买家自有设备及网络）。本页不承诺上游未声明的功能。</p></article>
+<h2>部署配置</h2>
+<label for="os">Linux 架构</label><select id="os"><option value="linux-x86_64">Linux x86_64</option><option value="linux-arm64">Linux ARM64</option></select>
+<label for="mode">安装模式</label><select id="mode"><option value="native">Native（Python 3.12+）</option><option value="docker">Docker（构建镜像）</option></select>
+<label for="mirror">源码来源</label><select id="mirror"><option value="github">GitHub 官方仓库</option><option value="local">本地 Git 缓存（若存在，否则使用官方仓库）</option></select>
+<label for="port">本地端口记录（1–65535）</label><input id="port" type="number" min="1" max="65535" value="8080">
+<p class="note">端口仅写入本地备注文件；上游是否使用该端口需以项目文档为准。Docker 模式只构建镜像，不假设服务端口或启动命令。</p>
+<h3>命令预览</h3><pre id="preview"></pre><button id="copy">复制命令</button><button id="env">下载 .env 备注</button><button id="setup">下载 setup.sh</button><p id="status" role="status"></p>
+<article><h2>零成本执行清单</h2><p>复用 MIT 上游仓库与 LICENSE；通过本地 Bash 脚本安装；用 GitHub Pages 发布静态售卖页；不购买服务器、API、广告或域名。部署前核对上游 README、NOTICE 与当前许可条件。</p></article>
+<article><h2>董事长协助步骤（≤10 分钟）</h2><p>1. 将本页和 installer 一起发布到 GitHub Pages。2. 在爱发电、面包多或 Gumroad 免费页创建商品并设置上述价格。3. 手动绑定已有收款方式，上传指南与安装脚本。4. 页面说明上游地址、MIT 许可及署名；保留原 LICENSE，不暗示与上游官方关联。</p></article>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const fields=["os","mode","mirror","port"];
+function config(){
+ const port=Number(byId("port").value);
+ if(!Number.isInteger(port)||port<1||port>65535) throw new Error("端口须为 1–65535 的整数");
+ return {os:byId("os").value,mode:byId("mode").value,mirror:byId("mirror").value,port};
+}
+function command(c){return `./install-turnkey.sh --os ${c.os} --mode ${c.mode} --mirror ${c.mirror} --port ${c.port}`;}
+function refresh(){
+ try{byId("preview").textContent=command(config());byId("status").textContent="";}
+ catch(e){byId("preview").textContent="";byId("status").textContent=e.message;}
+}
+function download(name,text,type){
+ const url=URL.createObjectURL(new Blob([text],{type}));
+ const a=document.createElement("a");a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+fields.forEach(id=>byId(id).addEventListener("input",refresh));
+byId("copy").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(command(config()));byId("status").textContent="命令已复制。";}
+ catch(e){byId("status").textContent="复制失败；请手动复制预览命令。";}
+});
+byId("env").addEventListener("click",()=>{
+ try{download(".simbox-turnkey.env",`# Local note only; upstream may not use this value.\nSIMBOX_PORT=${config().port}\n`,"text/plain");}
+ catch(e){byId("status").textContent=e.message;}
+});
+byId("setup").addEventListener("click",()=>{
+ try{download("setup.sh",`#!/usr/bin/env bash\nset -euo pipefail\n${command(config())}\n`,"text/x-shellscript");}
+ catch(e){byId("status").textContent=e.message;}
+});
+refresh();
+</script>
+</body></html>
